@@ -16,54 +16,78 @@
 
   <style>
     .services-hero {
-      padding-top: 130px !important;
-      padding-bottom: 48px !important;
+      padding-top: 104px !important;
+      padding-bottom: 24px !important;
     }
 
-    .services-hero h2 { margin-bottom: 14px; font-size: clamp(28px, 4.5vw, 48px); }
-    .services-hero p { font-size: 15px; line-height: 1.75; max-width: 520px; }
+    .services-hero h2 { margin-bottom: 12px; font-size: clamp(28px, 4.2vw, 44px); }
+    .services-hero p { font-size: 14.5px; line-height: 1.65; max-width: 520px; }
 
-    /* Services list layout */
+    /* Services cards 2x2 grid */
     .services-list {
       display: grid;
-      grid-template-columns: 1fr;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
     }
 
     .service-row {
       background: var(--surface);
-      padding: 28px 32px;
-      display: grid;
-      grid-template-columns: 48px 1fr auto;
-      align-items: start;
-      gap: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
       cursor: pointer;
-      transition: background var(--transition);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       text-decoration: none;
       color: inherit;
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
     }
 
-    .service-row:last-child { border-bottom: none; }
-    .service-row:hover { background: var(--surface-hover); }
-    .service-row:hover .service-arrow { opacity: 1; transform: translateX(0); }
+    .service-row:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
 
     .service-num {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 20px;
+      font-size: 24px;
       color: var(--text-3);
       font-weight: 400;
-      padding-top: 1px;
+      line-height: 1;
     }
 
-    .service-content h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
-    .service-content p { font-size: 13px; color: var(--text-2); line-height: 1.6; max-width: 480px; }
+    .service-arrow {
+      color: var(--text-3);
+      font-size: 16px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-row:hover .service-arrow {
+      color: var(--text);
+      transform: translateX(3px);
+    }
+
+    .service-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-content h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .service-content p { font-size: 13px; color: var(--text-2); line-height: 1.6; flex: 1; }
 
     .service-tags {
       display: flex; flex-wrap: wrap;
-      gap: 5px; margin-top: 10px;
+      gap: 5px; margin-top: 14px;
     }
 
     .tag {
@@ -76,26 +100,21 @@
       color: var(--text-3);
     }
 
-    .service-arrow {
-      color: var(--text-3); font-size: 16px;
-      opacity: 0; transform: translateX(-5px);
-      transition: opacity var(--transition), transform var(--transition);
-      flex-shrink: 0; padding-top: 2px;
-    }
-
     @media (max-width: 600px) {
-      .service-row { grid-template-columns: 36px 1fr; padding: 22px 18px; }
-      .service-arrow { display: none; }
+      .services-list { grid-template-columns: 1fr; }
+      .service-row { padding: 20px; }
+      .services-hero { padding-top: 96px !important; }
     }
 
     /* CTA */
     .services-cta {
       text-align: center;
-      padding: 60px 5% !important;
+      padding: 44px 24px !important;
       border-top: 1px solid var(--border);
+      margin-top: 20px;
     }
-    .services-cta h2 { margin-bottom: 12px; }
-    .services-cta p { max-width: 400px; margin: 0 auto 28px; font-size: 14px; }
+    .services-cta h2 { margin-bottom: 10px; }
+    .services-cta p { max-width: 420px; margin: 0 auto 20px; font-size: 13.5px; }
   </style>
 </head>
 
@@ -120,7 +139,6 @@
   </div>
   <ul id="nav-links">
     <li><a href="index.html">Home</a></li>
-    <li><a href="ai.html">Meck AI</a></li>
     <li><a href="course.html">Courses</a></li>
     <li><a href="shop.html">Shop</a></li>
     <li><a href="services.html" class="active">Services</a></li>
@@ -144,10 +162,13 @@
   <div class="services-list fade-in">
 
     <div class="service-row" onclick="window.location='contact.html'">
-      <div class="service-num">01</div>
+      <div class="service-top">
+        <span class="service-num">01</span>
+        <span class="service-arrow">→</span>
+      </div>
       <div class="service-content">
         <h3>Robotics Engineering</h3>
-        <p>End-to-end design and development of intelligent robotic systems — from concept and hardware selection to firmware, automation, and AI integration.</p>
+        <p>End-to-end design and development of robotic systems — from concept and hardware selection to firmware, automation, and sensors.</p>
         <div class="service-tags">
           <span class="tag">Embedded Systems</span>
           <span class="tag">Automation</span>
@@ -155,26 +176,30 @@
           <span class="tag">Sensors</span>
         </div>
       </div>
-      <div class="service-arrow">→</div>
     </div>
 
     <div class="service-row" onclick="window.location='contact.html'">
-      <div class="service-num">02</div>
+      <div class="service-top">
+        <span class="service-num">02</span>
+        <span class="service-arrow">→</span>
+      </div>
       <div class="service-content">
-        <h3>AI Development</h3>
-        <p>Custom machine learning models, computer vision pipelines, and intelligent software systems tailored precisely to your domain and use case.</p>
+        <h3>Intelligent Software</h3>
+        <p>Custom software systems, computer vision pipelines, and intelligent automated workflows tailored precisely to your use case.</p>
         <div class="service-tags">
-          <span class="tag">Machine Learning</span>
           <span class="tag">Computer Vision</span>
-          <span class="tag">NLP</span>
-          <span class="tag">Edge AI</span>
+          <span class="tag">Algorithms</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Data</span>
         </div>
       </div>
-      <div class="service-arrow">→</div>
     </div>
 
     <div class="service-row" onclick="window.location='contact.html'">
-      <div class="service-num">03</div>
+      <div class="service-top">
+        <span class="service-num">03</span>
+        <span class="service-arrow">→</span>
+      </div>
       <div class="service-content">
         <h3>Web &amp; App Development</h3>
         <p>Modern, performant applications for businesses and startups — built with clean architecture, great UX, and an obsessive focus on reliability.</p>
@@ -182,25 +207,26 @@
           <span class="tag">Web Apps</span>
           <span class="tag">APIs</span>
           <span class="tag">Dashboards</span>
-          <span class="tag">Deployment</span>
+          <span class="tag">Cloud</span>
         </div>
       </div>
-      <div class="service-arrow">→</div>
     </div>
 
     <div class="service-row" onclick="window.location='contact.html'">
-      <div class="service-num">04</div>
+      <div class="service-top">
+        <span class="service-num">04</span>
+        <span class="service-arrow">→</span>
+      </div>
       <div class="service-content">
-        <h3>Educational AI Solutions</h3>
-        <p>Smart AI tools and platforms purpose-built to transform and simplify the learning experience — from intelligent tutors to interactive STEM labs.</p>
+        <h3>Educational Tech Solutions</h3>
+        <p>Smart tools, robotics kits, and interactive STEM learning platforms designed to transform and simplify modern technical education.</p>
         <div class="service-tags">
           <span class="tag">EdTech</span>
-          <span class="tag">AI Tutors</span>
           <span class="tag">STEM Kits</span>
           <span class="tag">Interactive</span>
+          <span class="tag">Workshops</span>
         </div>
       </div>
-      <div class="service-arrow">→</div>
     </div>
 
   </div>

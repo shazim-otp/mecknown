@@ -17,77 +17,75 @@
 
   <style>
     .about-hero {
-      padding-top: 130px !important;
-      padding-bottom: 56px !important;
+      padding-top: 104px !important;
+      padding-bottom: 32px !important;
     }
 
-    .about-hero h2 { font-size: clamp(28px, 4.5vw, 48px); margin-bottom: 18px; }
+    .about-hero h2 { font-size: clamp(28px, 4.2vw, 44px); margin-bottom: 14px; }
 
     .about-hero .hero-lead {
-      font-size: 15px;
-      line-height: 1.75;
+      font-size: 14.5px;
+      line-height: 1.7;
       color: var(--text-2);
-      max-width: 560px;
+      max-width: 600px;
     }
 
-    .about-hero .hero-lead + .hero-lead { margin-top: 12px; }
+    .about-hero .hero-lead + .hero-lead { margin-top: 10px; }
 
-    /* Values grid — 3 columns, fixed */
+    /* Values grid — clean cards with gap */
     .values-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-top: 44px;
-    }
-
-    @media (max-width: 640px) {
-      .values-grid { grid-template-columns: 1fr; }
-      .value-block { border-right: none !important; border-bottom: 1px solid var(--border); }
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
     }
 
     .value-block {
       background: var(--surface);
-      padding: 28px 24px;
-      border-right: 1px solid var(--border);
-      transition: background var(--transition);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
     }
-    .value-block:last-child { border-right: none; }
-    .value-block:hover { background: var(--surface-hover); }
+    .value-block:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+    }
 
     .value-num {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 30px;
+      font-size: 28px;
       color: var(--text-3);
       line-height: 1;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .value-block h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
-    .value-block p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+    .value-block h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .value-block p { font-size: 13px; color: var(--text-2); line-height: 1.55; }
 
     /* Team */
-    .team-section { padding: 56px 5% !important; }
+    .team-section { padding: 32px 24px !important; }
 
     .member-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
-      margin-top: 36px;
+      margin-top: 24px;
     }
 
     .member-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow: hidden;
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s, box-shadow 0.2s;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
     }
     .member-card.show { opacity: 1; transform: translateY(0); }
-    .member-card:hover { border-color: var(--border-hover); box-shadow: 0 14px 36px rgba(0,0,0,0.5); }
+    .member-card:hover { border-color: var(--border-hover); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
     .member-card:nth-child(1) { transition-delay: 0.06s; }
     .member-card:nth-child(2) { transition-delay: 0.14s; }
     .member-card:nth-child(3) { transition-delay: 0.22s; }
@@ -105,14 +103,15 @@
     /* CTA */
     .about-cta {
       text-align: center;
-      padding: 60px 5% !important;
+      padding: 48px 24px !important;
       border-top: 1px solid var(--border);
+      margin-top: 20px;
     }
-    .about-cta h2 { margin-bottom: 14px; }
-    .about-cta p { margin-bottom: 28px; max-width: 440px; margin-left: auto; margin-right: auto; font-size: 14px; }
+    .about-cta h2 { margin-bottom: 12px; }
+    .about-cta p { margin-bottom: 24px; max-width: 440px; margin-left: auto; margin-right: auto; font-size: 13.5px; }
 
     @media (max-width: 600px) {
-      .about-hero { padding-top: 110px !important; }
+      .about-hero { padding-top: 96px !important; }
     }
   </style>
 </head>
@@ -138,7 +137,6 @@
   </div>
   <ul id="nav-links">
     <li><a href="index.html">Home</a></li>
-    <li><a href="ai.html">Meck AI</a></li>
     <li><a href="course.html">Courses</a></li>
     <li><a href="shop.html">Shop</a></li>
     <li><a href="services.html">Services</a></li>

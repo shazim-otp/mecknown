@@ -45,7 +45,6 @@
   </div>
   <ul id="nav-links">
     <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="ai.html">Meck AI</a></li>
     <li><a href="course.html">Courses</a></li>
     <li><a href="shop.html">Shop</a></li>
     <li><a href="services.html">Services</a></li>
@@ -81,8 +80,6 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- WHY US -->
 <section class="section">
   <div class="section-intro fade-in">
@@ -106,7 +103,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
       </div>
       <h3>Frontier Technology</h3>
-      <p>From edge AI to embedded systems — hardware meets intelligent software.</p>
+      <p>From edge computing to embedded systems — hardware meets intelligent software.</p>
     </div>
     <div class="card fade-in">
       <div class="card-icon">
@@ -118,10 +115,8 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- STATS -->
-<section class="section">
+<section class="section" style="padding-top: 10px; padding-bottom: 20px;">
   <div class="stats-row">
     <div class="stat-block fade-in">
       <div class="stat-number"><span class="counter" data-target="100">0</span>+</div>
@@ -138,15 +133,13 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- GUIDES / PROJECTS -->
 <section class="section">
   <div class="section-intro fade-in">
     <div class="section-intro-text">
       <span class="section-label">Knowledge</span>
       <h2>Guides &amp; resources</h2>
-      <p>Practical guides for builders and engineers working with robotics and AI.</p>
+      <p>Practical guides for builders and engineers working with robotics and automation.</p>
     </div>
   </div>
   <div class="card-container" id="homeProjects"></div>
@@ -169,18 +162,6 @@
     <div id="modalBody" class="modal-body"></div>
   </div>
 </div>
-
-<!-- FLOATING AI ORB -->
-<a href="ai.html" class="floating-ai-orb-widget" title="Chat with Meck AI">
-  <div class="orb-pulsing-rings">
-    <div class="ring ring-1"></div>
-    <div class="ring ring-2"></div>
-  </div>
-  <div class="orb-core">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
-  </div>
-  <span class="orb-tooltip">Meck AI ⚡</span>
-</a>
 
 <!-- DOT BACKGROUND -->
 <div id="dot-bg"></div>
@@ -271,15 +252,15 @@ if (homeContainer) {
     }
 
     homeContainer.innerHTML = data.map((proj, i) => `
-      <div class="card fade-in" style="display:flex;flex-direction:column;justify-content:space-between;">
-        <div>
-          ${proj.img ? `<img src="${proj.img}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-sm);margin-bottom:18px;" alt="${proj.name}">` : ''}
+      <div class="card fade-in">
+        ${proj.img ? `<div class="card-img-wrap"><img src="${proj.img}" alt="${proj.name}"></div>` : ''}
+        <div class="card-body">
           <h3>${proj.name}</h3>
-          <p style="margin-top:8px;font-size:13.5px;">${proj.desc}</p>
+          <p>${proj.desc}</p>
         </div>
-        <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
-          ${proj.markdown ? `<button class="primary-btn view-details-btn" data-index="${i}" style="width:100%;justify-content:center;">View Guide →</button>` : ''}
-          ${proj.link ? `<a href="${proj.link}" target="_blank" style="text-align:center;font-size:12.5px;color:var(--text-3);text-decoration:none;padding:6px 0;transition:color 0.2s ease;" onmouseover="this.style.color='var(--text-2)'" onmouseout="this.style.color='var(--text-3)'">Official site ↗</a>` : ''}
+        <div class="card-footer">
+          ${proj.markdown ? `<button class="primary-btn view-details-btn" data-index="${i}">View Guide →</button>` : ''}
+          ${proj.link ? `<a href="${proj.link}" target="_blank" class="card-ext-link">Official site ↗</a>` : ''}
         </div>
       </div>
     `).join('');
