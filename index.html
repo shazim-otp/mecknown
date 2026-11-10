@@ -28,12 +28,6 @@
 
 <body>
 
-<div class="page-transition" id="pageTransition"></div>
-
-<div id="loader">
-  <img src="assets/logo.png" alt="Loading" class="loader-logo">
-</div>
-
 <!-- NAVBAR -->
 <nav>
   <div class="nav-brand">
@@ -167,16 +161,6 @@
 <div id="dot-bg"></div>
 
 <script>
-/* ===== LOADER ===== */
-window.addEventListener('load', function () {
-  const loader = document.getElementById('loader');
-  if (loader) {
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => loader.style.opacity = '0', 120);
-    setTimeout(() => { loader.style.display = 'none'; document.body.style.overflow = ''; }, 540);
-  }
-});
-
 /* ===== MOBILE MENU ===== */
 const toggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
@@ -283,7 +267,7 @@ if (homeContainer) {
       renderProjects(projectsData);
     } catch {
       projectsData = [
-        { name: 'Ollama Command Cheat Sheet', desc: 'A complete reference guide for running LLMs locally on macOS, Ubuntu, and Windows.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrZDI9YLmSEVGfl7d7HsANyHeg422HR2K__Dm0VFCU6g&s=10', link: 'https://ollama.com', markdown: '# Ollama Cheat Sheet\n\nInstall and run local LLMs with Ollama.' },
+        { name: 'Ollama Command Cheat Sheet', desc: 'A complete reference guide for running LLMs locally on macOS, Ubuntu, and Windows.', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80', link: 'https://ollama.com', markdown: '# Ollama Cheat Sheet\n\nInstall and run local LLMs with Ollama.' },
         { name: 'AI Voice Assistant', desc: 'An intelligent voice-controlled assistant running on embedded hardware.', img: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80', markdown: '# AI Voice Assistant\n\nOffline-first smart home assistant.' },
         { name: 'Smart Kitchen Safety', desc: 'An IoT safety system detecting gas leaks, smoke, and temperature anomalies.', img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80', markdown: '# Smart Kitchen Safety\n\nReal-time sensor network with auto-shutoff.' }
       ];
@@ -321,21 +305,6 @@ window.addEventListener('click', e => {
 });
 
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-/* ===== PAGE TRANSITIONS ===== */
-const transition = document.getElementById('pageTransition');
-
-document.querySelectorAll('a').forEach(link => {
-  if (link.href && !link.target && link.hostname === location.hostname) {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      transition.classList.add('active');
-      setTimeout(() => window.location = link.href, 280);
-    });
-  }
-});
-
-window.addEventListener('load', () => transition.classList.remove('active'));
 
 /* ===== DOT BG ===== */
 (function() {

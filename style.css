@@ -144,37 +144,6 @@ nav a.active { color: var(--text); }
   nav ul a { font-size: 14px; padding: 9px 14px; width: 100%; display: block; border-radius: 10px; }
 }
 
-/* ===== LOADER ===== */
-#loader {
-  position: fixed; inset: 0;
-  background: var(--bg);
-  display: flex; justify-content: center; align-items: center;
-  z-index: 99999;
-  transition: opacity 0.4s ease;
-}
-
-.loader-logo {
-  width: 40px; height: 40px;
-  object-fit: contain;
-  animation: loader-spin 1.2s cubic-bezier(0.6,0,0.4,1) infinite;
-}
-
-@keyframes loader-spin {
-  0%   { transform: rotate(0deg) scale(1); }
-  50%  { transform: rotate(180deg) scale(0.88); }
-  100% { transform: rotate(360deg) scale(1); }
-}
-
-/* ===== PAGE TRANSITION ===== */
-.page-transition {
-  position: fixed; inset: 0;
-  background: var(--bg);
-  z-index: 88888;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.26s ease;
-}
-.page-transition.active { opacity: 1; pointer-events: all; }
-
 /* ===== SECTION ===== */
 .section {
   padding: 40px 24px;

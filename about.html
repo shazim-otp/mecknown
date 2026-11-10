@@ -120,12 +120,6 @@
 
 <canvas class="page-bg-canvas" id="about-canvas"></canvas>
 
-<div id="loader">
-  <img src="assets/logo.png" alt="Loading" class="loader-logo">
-</div>
-
-<div class="page-transition" id="pageTransition"></div>
-
 <!-- NAVBAR -->
 <nav>
   <div class="nav-brand">
@@ -224,16 +218,6 @@
 </footer>
 
 <script>
-/* ===== LOADER ===== */
-window.addEventListener('load', function () {
-  const loader = document.getElementById('loader');
-  if (loader) {
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => loader.style.opacity = '0', 120);
-    setTimeout(() => { loader.style.display = 'none'; document.body.style.overflow = ''; }, 540);
-  }
-});
-
 /* ===== MOBILE MENU ===== */
 const toggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
@@ -256,19 +240,6 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 
 document.querySelectorAll('.fade-in, .member-card').forEach(el => observer.observe(el));
-
-/* ===== PAGE TRANSITIONS ===== */
-const transition = document.getElementById('pageTransition');
-document.querySelectorAll('a').forEach(link => {
-  if (link.href && !link.target && link.hostname === location.hostname) {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      transition.classList.add('active');
-      setTimeout(() => window.location = link.href, 280);
-    });
-  }
-});
-window.addEventListener('load', () => transition.classList.remove('active'));
 
 /* ===== ABOUT CANVAS (SUBTLE SCHEMATIC ORBITS) ===== */
 (function() {

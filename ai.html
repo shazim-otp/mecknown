@@ -326,11 +326,6 @@
 
 <body>
 
-<!-- LOADER (MATCH INDEX) -->
-<div id="loader">
-  <img src="assets/logo.png" alt="Mecknown Loading" class="loader-logo">
-</div>
-
 <!-- NAVBAR -->
 <nav>
   <div class="nav-brand">
@@ -417,24 +412,6 @@
 </div>
 
 <script>
-
-/* ===== LOADER (MATCH INDEX) ===== */
-window.addEventListener("load", function () {
-  const loader = document.getElementById("loader");
-
-  if (loader) {
-    document.body.style.overflow = "hidden";
-
-    setTimeout(() => {
-      loader.style.opacity = "0";
-    }, 100);
-
-    setTimeout(() => {
-      loader.style.display = "none";
-      document.body.style.overflow = "auto";
-    }, 500);
-  }
-});
 
 /* ===== MOBILE MENU ===== */
 const toggle = document.getElementById("menu-toggle");

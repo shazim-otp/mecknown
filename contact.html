@@ -243,12 +243,6 @@
 
 <body>
 
-  <div id="loader">
-    <img src="assets/logo.png" class="loader-logo" alt="Loading">
-  </div>
-
-  <div class="page-transition" id="pageTransition"></div>
-
   <!-- NAVBAR -->
   <nav>
     <div class="nav-brand">
@@ -260,7 +254,6 @@
     </div>
     <ul id="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="ai.html">Meck AI</a></li>
       <li><a href="course.html">Courses</a></li>
       <li><a href="shop.html">Shop</a></li>
       <li><a href="services.html">Services</a></li>
@@ -362,12 +355,6 @@
   </footer>
 
   <script>
-    /* ===== LOADER ===== */
-    window.onload = () => {
-      const loader = document.getElementById('loader');
-      setTimeout(() => { loader.style.opacity = '0'; setTimeout(() => loader.style.display = 'none', 400); }, 150);
-    };
-
     /* ===== MOBILE MENU ===== */
     const toggle = document.getElementById('menu-toggle');
     const navLinks = document.getElementById('nav-links');
@@ -379,19 +366,6 @@
         }
       });
     }
-
-    /* ===== PAGE TRANSITIONS ===== */
-    const transition = document.getElementById('pageTransition');
-    document.querySelectorAll('a').forEach(link => {
-      if (link.href && !link.target && link.hostname === location.hostname) {
-        link.addEventListener('click', e => {
-          e.preventDefault();
-          transition.classList.add('active');
-          setTimeout(() => window.location = link.href, 280);
-        });
-      }
-    });
-    window.addEventListener('load', () => transition.classList.remove('active'));
 
     /* ===== OBSERVER ===== */
     const observer = new IntersectionObserver(entries => {
