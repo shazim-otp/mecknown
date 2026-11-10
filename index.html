@@ -1,955 +1,582 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-  <title>Mecknown | Robotics, AI & Smart Technology</title>
-
+  <title>Mecknown | Robotics, AI &amp; Smart Technology</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- SEO -->
-  <meta name="description"
-    content="Mecknown builds advanced robotics, AI systems, and smart applications for real-world impact.">
-  <meta name="keywords"
-    content="Mecknown, Mecknown AI, Mecknown robotics, Mecknown shop, Mecknown courses, robotics, AI, embedded systems, smart technology">
+  <meta name="description" content="Mecknown builds advanced robotics, AI systems, and smart applications for real-world impact.">
+  <meta name="keywords" content="Mecknown, Mecknown AI, Mecknown robotics, robotics, AI, embedded systems">
   <meta name="author" content="Mecknown">
-  <link rel="canonical" href="https://mecknown.in/">
-
-  <!-- ✅ ADDED: ROBOTS -->
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
+  <link rel="canonical" href="https://mecknown.in/">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Mecknown">
-  <meta property="og:description" content="Engineering Intelligent Futures with Robotics & AI">
+  <meta property="og:description" content="Engineering Intelligent Futures with Robotics &amp; AI">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mecknown.in/">
   <meta property="og:image" content="https://mecknown.in/assets/logo.png">
 
-  <!-- ✅ ADDED: STRUCTURED DATA -->
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Mecknown",
-  "url": "https://mecknown.in",
-  "logo": "https://mecknown.in/assets/logo.png"
-}
-</script>
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Mecknown",
-  "url": "https://mecknown.in/",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://mecknown.in/?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Mecknown","url":"https://mecknown.in","logo":"https://mecknown.in/assets/logo.png"}</script>
 
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.ico">
-
-  <style>
-    /* HERO ENHANCEMENT */
-    .hero {
-      position: relative;
-      text-align: left;
-    }
-
-    #hero-canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: auto;
-      cursor: grab;
-    }
-
-    #hero-canvas:active {
-      cursor: grabbing;
-    }
-
-    .hero-layout {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 40px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .hero h2 {
-      font-size: 48px;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      font-size: 16px;
-      margin-left: 0;
-      margin-right: 0;
-    }
-
-    .hero-buttons {
-      justify-content: flex-start;
-    }
-
-    /* 3D Earth Animation */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 420px;
-      position: relative;
-    }
-
-    .earth-container {
-      position: relative;
-      width: 360px;
-      height: 360px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: grab;
-      user-select: none;
-    }
-
-    .earth-container:active {
-      cursor: grabbing;
-    }
-
-    .earth-container canvas {
-      width: 100% !important;
-      height: 100% !important;
-      outline: none;
-      filter: drop-shadow(0 0 35px rgba(0, 240, 255, 0.25));
-    }
-
-    @media (max-width: 900px) {
-      .hero-layout {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 60px;
-      }
-      .hero-buttons {
-        justify-content: center;
-      }
-      .hero p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-    }
-
-    /* GRADIENT TEXT */
-    .gradient-text {
-      background: linear-gradient(90deg, #fff, #9ca3af);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* SECTION DIVIDER */
-    .section-divider {
-      height: 1px;
-      width: 60%;
-      margin: 60px auto;
-      background: linear-gradient(to right, transparent, #222, transparent);
-    }
-  </style>
-
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js" defer></script>
 </head>
 
 <body>
 
+<div class="page-transition" id="pageTransition"></div>
 
+<div id="loader">
+  <img src="assets/logo.png" alt="Loading" class="loader-logo">
+</div>
 
-  <!-- PAGE TRANSITION -->
-  <div class="page-transition" id="pageTransition"></div>
-
-  <!-- LOADER -->
-  <div id="loader">
-    <img src="assets/logo.png" alt="Loading" class="loader-logo">
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <img src="assets/logo-nav.png" alt="Mecknown" class="nav-logo">
+    <h1>Mecknown</h1>
   </div>
+  <div class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+  <ul id="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="ai.html">Meck AI</a></li>
+    <li><a href="course.html">Courses</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
 
-  <!-- ✅ ADDED FIX (DOES NOT AFFECT UI) -->
-  <div id="navbar" style="display:none;"></div>
+<!-- HERO -->
+<section class="section hero">
+  <canvas id="hero-canvas"></canvas>
 
-  <!-- NAVBAR -->
-  <nav>
-    <div class="nav-brand">
-      <img src="assets/logo-nav.png" alt="Mecknown Logo" class="nav-logo">
-      <h1>Mecknown</h1>
-    </div>
-
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span><span></span><span></span>
-    </div>
-
-    <ul id="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="ai.html">Meck AI</a></li>
-      <li><a href="course.html">Course</a></li>
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <section class="section hero fade-in">
-    <canvas id="hero-canvas"></canvas>
-
-    <div class="hero-layout">
-      <div class="hero-content">
-        <h2 class="gradient-text">Engineering Intelligent Futures</h2>
-
-        <!-- ✅ ADDED HIDDEN BRAND SIGNAL -->
-        <p style="display:none;">
-          Mecknown is a robotics and AI platform building smart systems, electronics, and intelligent applications.
-        </p>
-
-        <p>
-          Advanced robotics, AI-powered systems, and smart solutions designed for real-world innovation.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="shop.html">
-            <button class="primary-btn">Shop Products</button>
-          </a>
-          <a href="services.html">
-            <button class="secondary-btn">Explore Services</button>
-          </a>
-        </div>
+  <div class="hero-layout">
+    <div class="hero-content fade-in">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Building the future of robotics
       </div>
-      
-      <div class="hero-visual fade-in">
-        <div class="earth-container" id="earth-container"></div>
+
+      <h2>Engineering<br><em>Intelligent</em><br>Futures</h2>
+
+      <p>Advanced robotics, AI-powered systems, and smart solutions designed for real-world impact — built with precision and purpose.</p>
+
+      <div class="hero-buttons">
+        <a href="shop.html"><button class="primary-btn">Shop Products</button></a>
+        <a href="services.html"><button class="secondary-btn">Our Services →</button></a>
       </div>
     </div>
-  </section>
 
-  <div class="section-divider"></div>
-
-  <!-- WHY US -->
-  <section class="section">
-    <h2 class="fade-in">Why Choose Mecknown</h2>
-
-    <div class="card-container">
-      <div class="card fade-in">
-        <div class="card-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="feather feather-crosshair">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="22" y1="12" x2="18" y2="12" />
-            <line x1="6" y1="12" x2="2" y2="12" />
-            <line x1="12" y1="6" x2="12" y2="2" />
-            <line x1="12" y1="22" x2="12" y2="18" />
-          </svg>
-        </div>
-        <h3>Corporate Precision</h3>
-        <p>Structured engineering workflows built for scalable innovation.</p>
-      </div>
-
-      <div class="card fade-in">
-        <div class="card-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="feather feather-cpu">
-            <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
-            <rect x="9" y="9" width="6" height="6" />
-            <line x1="9" y1="1" x2="9" y2="4" />
-            <line x1="15" y1="1" x2="15" y2="4" />
-            <line x1="9" y1="20" x2="9" y2="23" />
-            <line x1="15" y1="20" x2="15" y2="23" />
-            <line x1="20" y1="9" x2="23" y2="9" />
-            <line x1="20" y1="15" x2="23" y2="15" />
-            <line x1="1" y1="9" x2="4" y2="9" />
-            <line x1="1" y1="15" x2="4" y2="15" />
-          </svg>
-        </div>
-        <h3>Futuristic Technology</h3>
-        <p>Solutions engineered for tomorrow’s challenges.</p>
-      </div>
-
-      <div class="card fade-in">
-        <div class="card-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="feather feather-activity">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-          </svg>
-        </div>
-        <h3>Robotics Lab Mindset</h3>
-        <p>Experiment. Build. Improve. Deploy. Repeat.</p>
-      </div>
+    <div class="hero-visual fade-in">
+      <div class="earth-container" id="earth-container"></div>
     </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- STATS -->
-  <section class="section">
-    <h2 class="fade-in">Our Impact</h2>
-
-    <div class="card-container">
-      <div class="card fade-in">
-        <h3><span class="counter" data-target="100">0</span>+</h3>
-        <p>Projects Developed</p>
-      </div>
-
-      <div class="card fade-in">
-        <h3><span class="counter" data-target="5">0</span>+</h3>
-        <p>Core Skills</p>
-      </div>
-
-      <div class="card fade-in">
-        <h3><span class="counter" data-target="100">0</span>%</h3>
-        <p>Commitment</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- PROJECTS -->
-  <section class="section">
-    <h2 class="fade-in">GUIDES</h2>
-    <div class="card-container" id="homeProjects"></div>
-  </section>
-
-  <footer>
-    © 2026 Mecknown. All Rights Reserved.
-  </footer>
-
-  <script>
-
-    /* ===== LOADER ===== */
-    window.addEventListener("load", function () {
-      const loader = document.getElementById("loader");
-
-      if (loader) {
-        document.body.style.overflow = "hidden";
-
-        setTimeout(() => loader.style.opacity = "0", 100);
-
-        setTimeout(() => {
-          loader.style.display = "none";
-          document.body.style.overflow = "auto";
-        }, 500);
-      }
-    });
-
-    /* ===== MENU ===== */
-    const toggle = document.getElementById("menu-toggle");
-    const navLinks = document.getElementById("nav-links");
-
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        navLinks.classList.toggle("active");
-        toggle.classList.toggle("active");
-      });
-    }
-
-    /* ===== COUNTERS ===== */
-    const counters = document.querySelectorAll(".counter");
-
-    counters.forEach(counter => {
-      counter.innerText = '0';
-
-      const updateCounter = () => {
-        const target = +counter.getAttribute("data-target");
-        const current = +counter.innerText;
-        const increment = target / 100;
-
-        if (current < target) {
-          counter.innerText = Math.ceil(current + increment);
-          setTimeout(updateCounter, 20);
-        } else {
-          counter.innerText = target;
-        }
-      };
-
-      updateCounter();
-    });
-
-    /* ===== SCROLL ANIMATION ===== */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.fade-in')
-      .forEach(el => observer.observe(el));
-
-    /* ===== PROJECT LOAD (JSON) ===== */
-    const homeContainer = document.getElementById("homeProjects");
-    let projectsData = [];
-
-    if (homeContainer) {
-      function renderProjects(data) {
-        if (!data || data.length === 0) {
-          homeContainer.innerHTML = "<p>No projects uploaded yet.</p>";
-          return;
-        }
-
-        homeContainer.innerHTML = "";
-
-        data.forEach((proj, index) => {
-          homeContainer.innerHTML += `
-        <div class="card fade-in" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
-          <div>
-            <h3>${proj.name}</h3>
-            <p style="margin-bottom: 15px; color: var(--muted); font-size: 14px;">${proj.desc}</p>
-            ${proj.img ? `<img src="${proj.img}" style="width:100%; margin-top:10px; border-radius:var(--radius-sm); aspect-ratio:16/9; object-fit:cover;">` : ""}
-          </div>
-          
-          <div style="margin-top: 20px;">
-            ${proj.markdown ? `<button class="primary-btn view-details-btn" data-index="${index}" style="width:100%; padding:11px 18px; margin-bottom:10px; font-size:14px; font-weight: 500; cursor:pointer;">View Details &rarr;</button>` : ""}
-            ${proj.link ? `<p style="text-align:center; margin-top: 5px;"><a href="${proj.link}" target="_blank" style="color:#00ffff; text-decoration:none; font-size:13px; font-weight:600;">Visit Official Website</a></p>` : ""}
-          </div>
-        </div>
-      `;
-        });
-
-        // Observe the newly added fade-in cards
-        document.querySelectorAll('#homeProjects .fade-in').forEach(el => observer.observe(el));
-      }
-
-      async function loadProjects() {
-        try {
-          const response = await fetch("data/projects.json");
-          if (!response.ok) {
-            throw new Error("Failed to fetch projects.json");
-          }
-          const data = await response.json();
-          projectsData = data;
-          renderProjects(data);
-        } catch (err) {
-          console.warn("Local fetch failed (possibly CORS). Falling back to inline data...", err);
-
-          const fallbackData = [
-            {
-              "name": "Ollama Command Cheat Sheet",
-              "desc": "A complete, copy-pasteable reference guide for running LLMs locally on macOS, Ubuntu, and Windows with Ollama.",
-              "markdown": "Below is a **copy-pasteable Ollama command cheat sheet** for **macOS, Ubuntu, and Windows**.\n\n---\n\n# macOS\n\n```bash\n# Install (Homebrew)\nbrew install ollama\n\n# Check installation\nollama --version\n\n# Start Ollama\nollama serve\n\n# Download a model\nollama pull llama3.2\n\n# Run a model\nollama run llama3.2\n\n# List installed models\nollama list\n\n# Show running models\nollama ps\n\n# Stop a model\nollama stop llama3.2\n\n# Remove a model\nollama rm llama3.2\n\n# Show model information\nollama show llama3.2\n\n# Update Ollama\nbrew upgrade ollama\n```\n\n---\n\n# Ubuntu\n\n```bash\n# Install\ncurl -fsSL https://ollama.com/install.sh | sh\n\n# Check installation\nollama --version\n\n# Start Ollama\nollama serve\n\n# Enable as a service\nsudo systemctl enable ollama\nsudo systemctl start ollama\n\n# Check service status\nsystemctl status ollama\n\n# Download a model\nollama pull llama3.2\n\n# Run a model\nollama run llama3.2\n\n# List installed models\nollama list\n\n# Running models\nollama ps\n\n# Stop a model\nollama stop llama3.2\n\n# Remove a model\nollama rm llama3.2\n\n# Show model details\nollama show llama3.2\n\n# Update\ncurl -fsSL https://ollama.com/install.sh | sh\n```\n\n---\n\n# Windows (PowerShell)\n\n```powershell\n# Check installation\nollama --version\n\n# Start Ollama\nollama serve\n\n# Download a model\nollama pull llama3.2\n\n# Run a model\nollama run llama3.2\n\n# List installed models\nollama list\n\n# Running models\nollama ps\n\n# Stop model\nollama stop llama3.2\n\n# Remove model\nollama rm llama3.2\n\n# Show model information\nollama show llama3.2\n```\n\nDownload Ollama:\n\n```\nhttps://ollama.com/download/windows\n```\n\n---\n\n# Download Popular Models\n\n```bash\n# Llama 3.2 (1B)\nollama pull llama3.2:1b\n\n# Llama 3.2 (3B)\nollama pull llama3.2\n\n# Mistral\nollama pull mistral\n\n# Gemma 3\nollama pull gemma3\n\n# Qwen 3\nollama pull qwen3\n\n# DeepSeek R1\nollama pull deepseek-r1\n\n# Phi-4\nollama pull phi4\n\n# CodeLlama\nollama pull codellama\n\n# StarCoder2\nollama pull starcoder2\n```\n\n---\n\n# API Commands\n\n```bash\n# Start API server\nollama serve\n```\n\nRuns at:\n\n```\nhttp://localhost:11434\n```\n\nList models:\n\n```bash\ncurl http://localhost:11434/api/tags\n```\n\nGenerate text:\n\n```bash\ncurl http://localhost:11434/api/generate \\\n-d '{\n  \"model\":\"llama3.2\",\n  \"prompt\":\"Explain AI\",\n  \"stream\":false\n}'\n```\n\nChat:\n\n```bash\ncurl http://localhost:11434/api/chat \\\n-d '{\n  \"model\":\"llama3.2\",\n  \"messages\":[\n    {\n      \"role\":\"user\",\n      \"content\":\"Hello\"\n    }\n  ]\n}'\n```\n\n---\n\n# Python\n\nInstall:\n\n```bash\npip install ollama\n```\n\nExample:\n\n```python\nfrom ollama import chat\n\nresponse = chat(\n    model=\"llama3.2\",\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"Explain robotics\"\n        }\n    ]\n)\n\nprint(response[\"message\"][\"content\"])\n```\n\n---\n\n# Custom Model\n\nCreate a file named `Modelfile`:\n\n```text\nFROM llama3.2\n\nSYSTEM You are an expert robotics assistant.\n```\n\nCreate the model:\n\n```bash\nollama create robotics -f Modelfile\n```\n\nRun it:\n\n```bash\nollama run robotics\n```\n\n---\n\n# Useful Commands\n\n```bash\n# List installed models\nollama list\n\n# Running models\nollama ps\n\n# Remove model\nollama rm <model>\n\n# Copy model\nollama cp <source> <destination>\n\n# Show model information\nollama show <model>\n\n# Run model\nollama run <model>\n\n# Download model\nollama pull <model>\n\n# Start server\nollama serve\n\n# Check version\nollama --version\n\n# Help\nollama --help\n```\n\n---\n\n# Environment Variables\n\n**Linux/macOS**\n\n```bash\nexport OLLAMA_MODELS=/path/to/models\nexport OLLAMA_HOST=0.0.0.0:11434\nollama serve\n```\n\n**Windows (PowerShell)**\n\n```powershell\n$env:OLLAMA_MODELS=\"D:\\Ollama\\Models\"\n$env:OLLAMA_HOST=\"0.0.0.0:11434\"\nollama serve\n```\n\n---\n\n# Official Links\n\n```\nhttps://ollama.com\n\nhttps://ollama.com/download\n\nhttps://ollama.com/library\n\nhttps://github.com/ollama/ollama\n```",
-              "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
-              "link": "https://ollama.com"
-            },
-            {
-              "name": "AI Voice Assistant",
-              "desc": "An intelligent voice-controlled assistant running on embedded hardware, leveraging local natural language processing (NLP).",
-              "markdown": "# AI Voice Assistant\n\nAn intelligent voice-controlled assistant designed for offline-first smart homes. Key features include:\n\n- **Offline Wake Word Detection**: Listens for 'Hey Meck' using pocketsphinx.\n- **Natural Language Processing**: Uses lightweight local LLMs for command parsing.\n- **Text-to-Speech**: Generates natural sounding voice feedback locally.\n- **Smart Home Integration**: Controls lights, checks room temperatures, and queries calendars.\n\n### Hardware & Tech Stack\n* **Processor**: Raspberry Pi 4 (4GB RAM)\n* **Audio Input**: USB Microphone array\n* **Software**: Python (PyAudio, PocketSphinx, Ollama API with Llama 3.2 1B)",
-              "img": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80",
-              "link": ""
-            },
-            {
-              "name": "Smart Kitchen Safety System",
-              "desc": "An IoT safety system that detects gas leaks, smoke, and temperature anomalies to prevent kitchen hazards.",
-              "markdown": "# Smart Kitchen Safety System\n\nEnsure residential kitchen safety using real-time sensor networks and automated safety shutoff valves.\n\n### Core Features\n1. **Gas Leak Detection**: MQ-4 sensor monitors methane/natural gas levels continuously.\n2. **Smoke Detector**: MQ-2 sensor detects smoke concentration anomalies.\n3. **Automatic Shutoff**: Triggered relay automatically cuts off the gas line via a solenoid valve.\n4. **Buzzer & SMS Alerts**: Sounds a physical alarm and sends instant SMS alerts via a GSM module.\n\n### Wiring Diagram Concept\n```\n[ESP8266 Wi-Fi] <---> [MQ-4 Methane Sensor]\n                <---> [MQ-2 Smoke Sensor]\n                <---> [Relay Module] ---> [Gas Solenoid Valve]\n                <---> [Piezo Buzzer]\n```",
-              "img": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80",
-              "link": ""
-            }
-          ];
-
-          projectsData = fallbackData;
-          renderProjects(fallbackData);
-        }
-      }
-
-      homeContainer.addEventListener('click', function (e) {
-        if (e.target.classList.contains('view-details-btn')) {
-          const index = e.target.getAttribute('data-index');
-          openProjectModal(projectsData[index]);
-        }
-      });
-
-      loadProjects();
-    }
-
-    function openProjectModal(project) {
-      const modal = document.getElementById("projectModal");
-      const modalBody = document.getElementById("modalBody");
-      if (modal && modalBody) {
-        modalBody.innerHTML = marked.parse(project.markdown || '');
-        modal.classList.add("active");
-        document.body.style.overflow = "hidden";
-      }
-    }
-
-    function closeProjectModal() {
-      const modal = document.getElementById("projectModal");
-      if (modal) {
-        modal.classList.remove("active");
-        document.body.style.overflow = "auto";
-      }
-    }
-
-    window.addEventListener("click", function (e) {
-      const modal = document.getElementById("projectModal");
-      if (modal && (e.target.id === "closeModal" || e.target === modal)) {
-        closeProjectModal();
-      }
-    });
-
-    window.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        closeProjectModal();
-      }
-    });
-
-
-
-    /* ===== PAGE TRANSITION ===== */
-    const transition = document.getElementById("pageTransition");
-
-    document.querySelectorAll("a").forEach(link => {
-      if (link.href && !link.target) {
-        link.addEventListener("click", function (e) {
-          if (link.hostname === location.hostname) {
-            e.preventDefault();
-            transition.classList.add("active");
-
-            setTimeout(() => {
-              window.location = link.href;
-            }, 300);
-          }
-        });
-      }
-    });
-
-    window.addEventListener("load", () => {
-      transition.classList.remove("active");
-    });
-
-    /* LOAD NAVBAR (UNCHANGED) */
-    fetch("navbar.html")
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById("navbar").innerHTML = data;
-
-        const toggle = document.getElementById("menu-toggle");
-        const navLinks = document.getElementById("nav-links");
-
-        if (toggle) {
-          toggle.addEventListener("click", function () {
-            navLinks.classList.toggle("active");
-            toggle.classList.toggle("active");
-          });
-        }
-
-        const current = location.pathname.split("/").pop().replace(".html", "");
-
-        document.querySelectorAll("#nav-links a").forEach(link => {
-          if (link.dataset.page === current) {
-            link.classList.add("active");
-          }
-        });
-
-      });
-
-  </script>
-  <div id="dot-bg"></div>
-
-  <script>
-    const dotContainer = document.getElementById("dot-bg");
-
-    const dots = [];
-    const DOT_COUNT = 180;
-
-    for (let i = 0; i < DOT_COUNT; i++) {
-
-      const dot = document.createElement("div");
-      dot.classList.add("dot");
-
-      const x = Math.random() * window.innerWidth;
-      const y = Math.random() * window.innerHeight;
-
-      dot.dataset.x = x;
-      dot.dataset.y = y;
-
-      dot.style.left = `${x}px`;
-      dot.style.top = `${y}px`;
-
-      dotContainer.appendChild(dot);
-      dots.push(dot);
-    }
-
-    window.addEventListener("mousemove", (e) => {
-
-      const mouseX = e.clientX;
-      const mouseY = e.clientY;
-
-      dots.forEach(dot => {
-
-        const x = parseFloat(dot.dataset.x);
-        const y = parseFloat(dot.dataset.y);
-
-        const dx = mouseX - x;
-        const dy = mouseY - y;
-
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        const maxDistance = 140;
-
-        if (distance < maxDistance) {
-
-          const force = (maxDistance - distance) / maxDistance;
-
-          const moveX = -(dx * force * 0.12);
-          const moveY = -(dy * force * 0.12);
-
-          dot.style.transform =
-            `translate(${moveX}px, ${moveY}px) scale(${1 + force})`;
-
-          dot.style.opacity = 0.9;
-
-        } else {
-
-          dot.style.transform = `translate(0px,0px) scale(1)`;
-          dot.style.opacity = 0.18;
-        }
-      });
-    });
-
-    window.addEventListener("resize", () => {
-      location.reload();
-    });
-  <!-- CLEAN COSMIC BACKGROUND STARFIELD SCRIPT -->
-  <script>
-    (function () {
-      const canvas = document.getElementById('hero-canvas');
-      if (!canvas) return;
-
-      const scene = new THREE.Scene();
-      const parent = canvas.parentElement;
-      let width = canvas.width = parent.offsetWidth;
-      let height = canvas.height = parent.offsetHeight;
-
-      const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 2000);
-      camera.position.z = 300;
-
-      const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      // Subtle Starfield Background
-      const starCount = 1200;
-      const starGeo = new THREE.BufferGeometry();
-      const starPositions = new Float32Array(starCount * 3);
-      const starColors = new Float32Array(starCount * 3);
-
-      for (let i = 0; i < starCount; i++) {
-        starPositions[i * 3] = (Math.random() - 0.5) * 1400;
-        starPositions[i * 3 + 1] = (Math.random() - 0.5) * 1400;
-        starPositions[i * 3 + 2] = (Math.random() - 0.5) * 1400;
-
-        const tint = Math.random();
-        if (tint > 0.7) {
-          starColors[i * 3] = 0.3; starColors[i * 3 + 1] = 0.85; starColors[i * 3 + 2] = 1.0;
-        } else {
-          starColors[i * 3] = 0.9; starColors[i * 3 + 1] = 0.95; starColors[i * 3 + 2] = 1.0;
-        }
-      }
-      starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-      starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
-
-      const starMat = new THREE.PointsMaterial({
-        size: 1.4,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.65
-      });
-      const starField = new THREE.Points(starGeo, starMat);
-      scene.add(starField);
-
-      function animate() {
-        requestAnimationFrame(animate);
-        starField.rotation.y += 0.0002;
-        renderer.render(scene, camera);
-      }
-      animate();
-
-      window.addEventListener('resize', () => {
-        const w = parent.offsetWidth;
-        const h = parent.offsetHeight;
-        if (w > 0 && h > 0) {
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        }
-      });
-    })();
-  </script>
-
-  <!-- 3D REALISTIC ROTATING EARTH VISUALIZATION (THREE.JS) -->
-  <script>
-    (function () {
-      const container = document.getElementById('earth-container');
-      if (!container) return;
-
-      // 1. Scene, Camera, Renderer Setup
-      const scene = new THREE.Scene();
-      const width = container.clientWidth || 360;
-      const height = container.clientHeight || 360;
-
-      const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-      camera.position.z = 4.2;
-
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      if (THREE.ACESFilmicToneMapping) {
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.1;
-      }
-      container.appendChild(renderer.domElement);
-
-      // Earth Group with Axial Tilt (23.44 deg)
-      const earthGroup = new THREE.Group();
-      earthGroup.rotation.z = (23.44 * Math.PI) / 180;
-      scene.add(earthGroup);
-
-      // 2. Procedural Canvas Texture Fallback (renders instantly)
-      function createFallbackEarthTexture() {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1024;
-        canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-
-        const grad = ctx.createLinearGradient(0, 0, 0, 512);
-        grad.addColorStop(0, '#041329');
-        grad.addColorStop(0.5, '#0a2b52');
-        grad.addColorStop(1, '#041329');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 1024, 512);
-
-        ctx.strokeStyle = 'rgba(0, 240, 255, 0.12)';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < 1024; x += 64) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke();
-        }
-        for (let y = 0; y < 512; y += 32) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1024, y); ctx.stroke();
-        }
-
-        ctx.fillStyle = '#0e4a6e';
-        for (let i = 0; i < 180; i++) {
-          const cx = Math.random() * 1024;
-          const cy = Math.random() * 512;
-          const r = 15 + Math.random() * 50;
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        return new THREE.CanvasTexture(canvas);
-      }
-
-      // 3. Main Earth Mesh
-      const sphereGeo = new THREE.SphereGeometry(1.4, 64, 64);
-      const textureLoader = new THREE.TextureLoader();
-
-      const earthMaterial = new THREE.MeshStandardMaterial({
-        map: createFallbackEarthTexture(),
-        roughness: 0.65,
-        metalness: 0.1,
-      });
-
-      const earthMesh = new THREE.Mesh(sphereGeo, earthMaterial);
-      earthGroup.add(earthMesh);
-
-      // Load Photorealistic Earth Map Textures
-      const earthDayUrl = 'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg';
-      const earthBumpUrl = 'https://unpkg.com/three-globe/example/img/earth-topology.png';
-
-      textureLoader.load(earthDayUrl, (tex) => {
-        earthMaterial.map = tex;
-        earthMaterial.needsUpdate = true;
-      });
-
-      textureLoader.load(earthBumpUrl, (bumpTex) => {
-        earthMaterial.bumpMap = bumpTex;
-        earthMaterial.bumpScale = 0.035;
-        earthMaterial.needsUpdate = true;
-      });
-
-      // 4. Clouds Sphere Layer
-      const cloudGeo = new THREE.SphereGeometry(1.42, 64, 64);
-      const cloudMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.35,
-        blending: THREE.AdditiveBlending,
-      });
-
-      const cloudMesh = new THREE.Mesh(cloudGeo, cloudMat);
-      earthGroup.add(cloudMesh);
-
-      const earthCloudsUrl = 'https://unpkg.com/three-globe/example/img/earth-clouds.png';
-      textureLoader.load(earthCloudsUrl, (cloudTex) => {
-        cloudMat.map = cloudTex;
-        cloudMat.opacity = 0.45;
-        cloudMat.needsUpdate = true;
-      });
-
-      // 5. Atmosphere Outer Rim Glow Shader
-      const atmosphereGeo = new THREE.SphereGeometry(1.48, 64, 64);
-      const atmosphereMat = new THREE.ShaderMaterial({
-        vertexShader: `
-          varying vec3 vNormal;
-          void main() {
-            vNormal = normalize(normalMatrix * normal);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `,
-        fragmentShader: `
-          varying vec3 vNormal;
-          void main() {
-            float intensity = pow(0.65 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.2);
-            gl_FragColor = vec4(0.0, 0.85, 1.0, 1.0) * intensity;
-          }
-        `,
-        blending: THREE.AdditiveBlending,
-        side: THREE.BackSide,
-        transparent: true
-      });
-
-      const atmosphereMesh = new THREE.Mesh(atmosphereGeo, atmosphereMat);
-      earthGroup.add(atmosphereMesh);
-
-      // 6. Realistic Lighting
-      const sunLight = new THREE.DirectionalLight(0xffffff, 1.4);
-      sunLight.position.set(5, 3, 4);
-      scene.add(sunLight);
-
-      const ambientLight = new THREE.AmbientLight(0x112244, 0.7);
-      scene.add(ambientLight);
-
-      const rimLight = new THREE.DirectionalLight(0x00f0ff, 0.5);
-      rimLight.position.set(-5, -3, -2);
-      scene.add(rimLight);
-
-      // 7. Interactive Drag & Spin Controls
-      let isDragging = false;
-      let previousMousePosition = { x: 0, y: 0 };
-      let rotationVelocity = { x: 0, y: 0.003 };
-
-      const onPointerDown = (e) => {
-        isDragging = true;
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        previousMousePosition = { x: clientX, y: clientY };
-      };
-
-      const onPointerMove = (e) => {
-        if (!isDragging) return;
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-        const deltaX = clientX - previousMousePosition.x;
-        const deltaY = clientY - previousMousePosition.y;
-
-        rotationVelocity.y = deltaX * 0.005;
-        rotationVelocity.x = deltaY * 0.005;
-
-        earthMesh.rotation.y += rotationVelocity.y;
-        cloudMesh.rotation.y += rotationVelocity.y * 1.1;
-        earthMesh.rotation.x += rotationVelocity.x;
-
-        previousMousePosition = { x: clientX, y: clientY };
-      };
-
-      const onPointerUp = () => {
-        isDragging = false;
-      };
-
-      container.addEventListener('mousedown', onPointerDown);
-      window.addEventListener('mousemove', onPointerMove);
-      window.addEventListener('mouseup', onPointerUp);
-
-      container.addEventListener('touchstart', onPointerDown, { passive: true });
-      window.addEventListener('touchmove', onPointerMove, { passive: true });
-      window.addEventListener('touchend', onPointerUp);
-
-      // 8. Continuous Animation Loop
-      function animate() {
-        requestAnimationFrame(animate);
-
-        if (!isDragging) {
-          rotationVelocity.y += (0.0025 - rotationVelocity.y) * 0.05;
-          rotationVelocity.x += (0 - rotationVelocity.x) * 0.05;
-
-          earthMesh.rotation.y += rotationVelocity.y;
-          cloudMesh.rotation.y += rotationVelocity.y * 1.18;
-          earthMesh.rotation.x += rotationVelocity.x;
-        }
-
-        renderer.render(scene, camera);
-      }
-
-      animate();
-
-      // 10. Resize Handling
-      window.addEventListener('resize', () => {
-        const w = container.clientWidth;
-        const h = container.clientHeight;
-        if (w > 0 && h > 0) {
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        }
-      });
-    })();
-  </script>
-
-  <!-- DETAILS MODAL -->
-  <div id="projectModal" class="project-modal">
-    <div class="project-modal-content">
-      <span class="project-modal-close" id="closeModal">&times;</span>
-      <div id="modalBody" class="modal-body"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="section-intro fade-in">
+    <div class="section-intro-text">
+      <span class="section-label">Why Mecknown</span>
+      <h2>Built different,<br>on purpose</h2>
+      <p>We combine engineering depth with creative thinking to deliver solutions that work in the real world.</p>
     </div>
   </div>
 
-  <!-- FLOATING AI ORB WIDGET -->
-  <a href="ai.html" class="floating-ai-orb-widget" id="ai-orb-widget" title="Chat with Meck AI">
-    <div class="orb-pulsing-rings">
-      <div class="ring ring-1"></div>
-      <div class="ring ring-2"></div>
+  <div class="card-container">
+    <div class="card fade-in">
+      <div class="card-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+      </div>
+      <h3>Precision Engineering</h3>
+      <p>Structured workflows built to scale. Every system we design is tested and built to last.</p>
     </div>
-    <div class="orb-core">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-cpu">
-        <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
-        <rect x="9" y="9" width="6" height="6" />
-        <line x1="9" y1="1" x2="9" y2="4" />
-        <line x1="15" y1="1" x2="15" y2="4" />
-        <line x1="9" y1="20" x2="9" y2="23" />
-        <line x1="15" y1="20" x2="15" y2="23" />
-        <line x1="20" y1="9" x2="23" y2="9" />
-        <line x1="20" y1="15" x2="23" y2="15" />
-        <line x1="1" y1="9" x2="4" y2="9" />
-        <line x1="1" y1="15" x2="4" y2="15" />
-      </svg>
+    <div class="card fade-in">
+      <div class="card-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+      </div>
+      <h3>Frontier Technology</h3>
+      <p>From edge AI to embedded systems — hardware meets intelligent software.</p>
     </div>
-    <span class="orb-tooltip">Meck AI ⚡</span>
-  </a>
+    <div class="card fade-in">
+      <div class="card-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>Lab Mindset</h3>
+      <p>We experiment relentlessly. Every iteration brings us closer to solutions that move the needle.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- STATS -->
+<section class="section">
+  <div class="stats-row">
+    <div class="stat-block fade-in">
+      <div class="stat-number"><span class="counter" data-target="100">0</span>+</div>
+      <div class="stat-label">Projects delivered</div>
+    </div>
+    <div class="stat-block fade-in">
+      <div class="stat-number"><span class="counter" data-target="5">0</span>+</div>
+      <div class="stat-label">Core disciplines</div>
+    </div>
+    <div class="stat-block fade-in">
+      <div class="stat-number"><span class="counter" data-target="100">0</span>%</div>
+      <div class="stat-label">Commitment</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- GUIDES / PROJECTS -->
+<section class="section">
+  <div class="section-intro fade-in">
+    <div class="section-intro-text">
+      <span class="section-label">Knowledge</span>
+      <h2>Guides &amp; resources</h2>
+      <p>Practical guides for builders and engineers working with robotics and AI.</p>
+    </div>
+  </div>
+  <div class="card-container" id="homeProjects"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Mecknown. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div id="projectModal" class="project-modal">
+  <div class="project-modal-content">
+    <span class="project-modal-close" id="closeModal">&times;</span>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- FLOATING AI ORB -->
+<a href="ai.html" class="floating-ai-orb-widget" title="Chat with Meck AI">
+  <div class="orb-pulsing-rings">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+  </div>
+  <div class="orb-core">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+  </div>
+  <span class="orb-tooltip">Meck AI ⚡</span>
+</a>
+
+<!-- DOT BACKGROUND -->
+<div id="dot-bg"></div>
+
+<script>
+/* ===== LOADER ===== */
+window.addEventListener('load', function () {
+  const loader = document.getElementById('loader');
+  if (loader) {
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => loader.style.opacity = '0', 120);
+    setTimeout(() => { loader.style.display = 'none'; document.body.style.overflow = ''; }, 540);
+  }
+});
+
+/* ===== MOBILE MENU ===== */
+const toggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+if (toggle) {
+  toggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    toggle.classList.toggle('active');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
+      navLinks.classList.remove('active');
+      toggle.classList.remove('active');
+    }
+  });
+}
+
+/* ===== SCROLL OBSERVER ===== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('show');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* ===== COUNTERS ===== */
+function runCounters() {
+  document.querySelectorAll('.counter').forEach(counter => {
+    const target = +counter.dataset.target;
+    let current = 0;
+    const duration = 1200;
+    const step = target / (duration / 16);
+
+    const tick = () => {
+      current = Math.min(current + step, target);
+      counter.textContent = Math.floor(current);
+      if (current < target) requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+  });
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { runCounters(); statsObserver.disconnect(); }
+  });
+}, { threshold: 0.3 });
+
+const firstStat = document.querySelector('.stat-block');
+if (firstStat) statsObserver.observe(firstStat);
+
+/* ===== CARD RADIAL HIGHLIGHT ===== */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+  });
+});
+
+/* ===== PROJECTS ===== */
+const homeContainer = document.getElementById('homeProjects');
+let projectsData = [];
+
+if (homeContainer) {
+  function renderProjects(data) {
+    if (!data || data.length === 0) {
+      homeContainer.innerHTML = '<p style="padding:40px;color:var(--text-3)">No guides yet.</p>';
+      return;
+    }
+
+    homeContainer.innerHTML = data.map((proj, i) => `
+      <div class="card fade-in" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          ${proj.img ? `<img src="${proj.img}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-sm);margin-bottom:18px;" alt="${proj.name}">` : ''}
+          <h3>${proj.name}</h3>
+          <p style="margin-top:8px;font-size:13.5px;">${proj.desc}</p>
+        </div>
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+          ${proj.markdown ? `<button class="primary-btn view-details-btn" data-index="${i}" style="width:100%;justify-content:center;">View Guide →</button>` : ''}
+          ${proj.link ? `<a href="${proj.link}" target="_blank" style="text-align:center;font-size:12.5px;color:var(--text-3);text-decoration:none;padding:6px 0;transition:color 0.2s ease;" onmouseover="this.style.color='var(--text-2)'" onmouseout="this.style.color='var(--text-3)'">Official site ↗</a>` : ''}
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('#homeProjects .fade-in').forEach(el => observer.observe(el));
+    document.querySelectorAll('#homeProjects .card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+        card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+      });
+    });
+  }
+
+  async function loadProjects() {
+    try {
+      const res = await fetch('data/projects.json');
+      if (!res.ok) throw new Error();
+      projectsData = await res.json();
+      renderProjects(projectsData);
+    } catch {
+      projectsData = [
+        { name: 'Ollama Command Cheat Sheet', desc: 'A complete reference guide for running LLMs locally on macOS, Ubuntu, and Windows.', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80', link: 'https://ollama.com', markdown: '# Ollama Cheat Sheet\n\nInstall and run local LLMs with Ollama.' },
+        { name: 'AI Voice Assistant', desc: 'An intelligent voice-controlled assistant running on embedded hardware.', img: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80', markdown: '# AI Voice Assistant\n\nOffline-first smart home assistant.' },
+        { name: 'Smart Kitchen Safety', desc: 'An IoT safety system detecting gas leaks, smoke, and temperature anomalies.', img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80', markdown: '# Smart Kitchen Safety\n\nReal-time sensor network with auto-shutoff.' }
+      ];
+      renderProjects(projectsData);
+    }
+  }
+
+  homeContainer.addEventListener('click', e => {
+    if (e.target.classList.contains('view-details-btn')) {
+      openModal(projectsData[+e.target.dataset.index]);
+    }
+  });
+
+  loadProjects();
+}
+
+function openModal(project) {
+  const modal = document.getElementById('projectModal');
+  const body = document.getElementById('modalBody');
+  if (modal && body) {
+    body.innerHTML = typeof marked !== 'undefined' ? marked.parse(project.markdown || '') : project.markdown || '';
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeModal() {
+  const modal = document.getElementById('projectModal');
+  if (modal) { modal.classList.remove('active'); document.body.style.overflow = ''; }
+}
+
+window.addEventListener('click', e => {
+  const modal = document.getElementById('projectModal');
+  if (modal && (e.target.id === 'closeModal' || e.target === modal)) closeModal();
+});
+
+window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ===== PAGE TRANSITIONS ===== */
+const transition = document.getElementById('pageTransition');
+
+document.querySelectorAll('a').forEach(link => {
+  if (link.href && !link.target && link.hostname === location.hostname) {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      transition.classList.add('active');
+      setTimeout(() => window.location = link.href, 280);
+    });
+  }
+});
+
+window.addEventListener('load', () => transition.classList.remove('active'));
+
+/* ===== DOT BG ===== */
+(function() {
+  const container = document.getElementById('dot-bg');
+  const dots = [];
+  const COUNT = 120;
+
+  for (let i = 0; i < COUNT; i++) {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+    dot.dataset.x = x;
+    dot.dataset.y = y;
+    dot.style.left = x + 'px';
+    dot.style.top  = y + 'px';
+    container.appendChild(dot);
+    dots.push(dot);
+  }
+
+  window.addEventListener('mousemove', e => {
+    const mx = e.clientX, my = e.clientY;
+    dots.forEach(dot => {
+      const x = +dot.dataset.x, y = +dot.dataset.y;
+      const dx = mx - x, dy = my - y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      const max = 130;
+      if (dist < max) {
+        const f = (max - dist) / max;
+        dot.style.transform = `translate(${-dx*f*0.1}px,${-dy*f*0.1}px) scale(${1 + f*0.8})`;
+        dot.style.opacity = 0.8;
+      } else {
+        dot.style.transform = '';
+        dot.style.opacity = 0.12;
+      }
+    });
+  });
+})();
+</script>
+
+<!-- STARFIELD -->
+<script>
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+
+  const scene = new THREE.Scene();
+  const parent = canvas.parentElement;
+  let W = canvas.width = parent.offsetWidth;
+  let H = canvas.height = parent.offsetHeight;
+
+  const camera = new THREE.PerspectiveCamera(45, W/H, 0.1, 2000);
+  camera.position.z = 300;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+  const count = 1000;
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(count * 3);
+  const col = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    pos[i*3]   = (Math.random() - 0.5) * 1400;
+    pos[i*3+1] = (Math.random() - 0.5) * 1400;
+    pos[i*3+2] = (Math.random() - 0.5) * 1400;
+    const t = Math.random();
+    col[i*3] = t > 0.7 ? 0.6 : 0.95;
+    col[i*3+1] = t > 0.7 ? 0.85 : 0.95;
+    col[i*3+2] = 1.0;
+  }
+
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+  const mat = new THREE.PointsMaterial({ size: 1.2, vertexColors: true, transparent: true, opacity: 0.5 });
+  const stars = new THREE.Points(geo, mat);
+  scene.add(stars);
+
+  function tick() {
+    requestAnimationFrame(tick);
+    stars.rotation.y += 0.00015;
+    renderer.render(scene, camera);
+  }
+  tick();
+
+  window.addEventListener('resize', () => {
+    W = parent.offsetWidth; H = parent.offsetHeight;
+    if (W > 0 && H > 0) {
+      camera.aspect = W/H; camera.updateProjectionMatrix();
+      renderer.setSize(W, H);
+    }
+  });
+})();
+</script>
+
+<!-- 3D EARTH -->
+<script>
+(function() {
+  const container = document.getElementById('earth-container');
+  if (!container) return;
+
+  const scene = new THREE.Scene();
+  const W = container.clientWidth || 360;
+  const H = container.clientHeight || 360;
+
+  const camera = new THREE.PerspectiveCamera(45, W/H, 0.1, 1000);
+  camera.position.z = 4.2;
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  if (THREE.ACESFilmicToneMapping) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+  }
+  container.appendChild(renderer.domElement);
+
+  const earthGroup = new THREE.Group();
+  earthGroup.rotation.z = (23.44 * Math.PI) / 180;
+  scene.add(earthGroup);
+
+  /* Fallback canvas texture */
+  function fallbackTex() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 512;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, '#041329');
+    g.addColorStop(0.5, '#0a2b52');
+    g.addColorStop(1, '#041329');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1024, 512);
+    ctx.strokeStyle = 'rgba(0,220,255,0.1)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < 1024; x += 64) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,512); ctx.stroke(); }
+    for (let y = 0; y < 512; y += 32) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1024,y); ctx.stroke(); }
+    ctx.fillStyle = '#0e4a6e';
+    for (let i = 0; i < 160; i++) {
+      const cx = Math.random()*1024, cy = Math.random()*512, r = 12 + Math.random()*45;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+    }
+    return new THREE.CanvasTexture(c);
+  }
+
+  const earthMat = new THREE.MeshStandardMaterial({ map: fallbackTex(), roughness: 0.65, metalness: 0.1 });
+  const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(1.4, 64, 64), earthMat);
+  earthGroup.add(earthMesh);
+
+  const loader = new THREE.TextureLoader();
+  loader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg', t => { earthMat.map = t; earthMat.needsUpdate = true; });
+  loader.load('https://unpkg.com/three-globe/example/img/earth-topology.png', t => { earthMat.bumpMap = t; earthMat.bumpScale = 0.03; earthMat.needsUpdate = true; });
+
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending });
+  const cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(1.42, 64, 64), cloudMat);
+  earthGroup.add(cloudMesh);
+  loader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png', t => { cloudMat.map = t; cloudMat.opacity = 0.4; cloudMat.needsUpdate = true; });
+
+  /* Atmosphere */
+  const atmMat = new THREE.ShaderMaterial({
+    vertexShader: `varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `varying vec3 vN; void main(){ float i=pow(0.65-dot(vN,vec3(0,0,1)),2.2); gl_FragColor=vec4(0.0,0.75,1.0,1.0)*i; }`,
+    blending: THREE.AdditiveBlending,
+    side: THREE.BackSide,
+    transparent: true
+  });
+  earthGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.48, 64, 64), atmMat));
+
+  /* Lights */
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+  sun.position.set(5, 3, 4);
+  scene.add(sun);
+  scene.add(new THREE.AmbientLight(0x112244, 0.7));
+  const rim = new THREE.DirectionalLight(0x00c8ff, 0.4);
+  rim.position.set(-5, -3, -2);
+  scene.add(rim);
+
+  /* Drag */
+  let dragging = false;
+  let prev = { x: 0, y: 0 };
+  let vel = { x: 0, y: 0.003 };
+
+  const start = e => { dragging = true; prev = { x: e.touches?.[0].clientX??e.clientX, y: e.touches?.[0].clientY??e.clientY }; };
+  const move = e => {
+    if (!dragging) return;
+    const cx = e.touches?.[0].clientX??e.clientX, cy = e.touches?.[0].clientY??e.clientY;
+    vel.y = (cx - prev.x) * 0.005;
+    vel.x = (cy - prev.y) * 0.005;
+    earthMesh.rotation.y += vel.y;
+    cloudMesh.rotation.y += vel.y * 1.1;
+    earthMesh.rotation.x += vel.x;
+    prev = { x: cx, y: cy };
+  };
+  const end = () => { dragging = false; };
+
+  container.addEventListener('mousedown', start);
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  container.addEventListener('touchstart', start, { passive: true });
+  window.addEventListener('touchmove', move, { passive: true });
+  window.addEventListener('touchend', end);
+
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!dragging) {
+      vel.y += (0.0025 - vel.y) * 0.05;
+      vel.x += (0 - vel.x) * 0.05;
+      earthMesh.rotation.y += vel.y;
+      cloudMesh.rotation.y += vel.y * 1.18;
+      earthMesh.rotation.x += vel.x;
+    }
+    renderer.render(scene, camera);
+  }
+  tick();
+
+  window.addEventListener('resize', () => {
+    const w = container.clientWidth, h = container.clientHeight;
+    if (w > 0 && h > 0) { camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w, h); }
+  });
+})();
+</script>
 
 </body>
-
 </html>

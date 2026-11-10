@@ -1,43 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <title>About Mecknown | Robotics, AI &amp; Innovation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about Mecknown — a future-focused company building robotics, AI systems, and smart digital platforms.">
+  <meta name="author" content="Mecknown">
+  <link rel="canonical" href="https://mecknown.in/about">
+  <meta property="og:title" content="About Mecknown">
+  <meta property="og:description" content="We build robotics, AI systems, and intelligent solutions for the future.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mecknown.in/about">
+  <meta property="og:image" content="https://mecknown.in/assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico">
 
-<title>About Mecknown | Robotics, AI & Innovation Company</title>
+  <style>
+    .about-hero {
+      padding-top: 130px !important;
+      padding-bottom: 56px !important;
+    }
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    .about-hero h2 { font-size: clamp(28px, 4.5vw, 48px); margin-bottom: 18px; }
 
-<!-- SEO -->
-<meta name="description" content="Learn about Mecknown - a future-focused company building robotics, AI systems, and smart digital platforms. Meet the founders and vision behind the innovation.">
-<meta name="keywords" content="Mecknown, robotics company, AI development, embedded systems, tech startup India, robotics engineers">
-<meta name="author" content="Mecknown">
-<link rel="canonical" href="https://mecknown.in/about">
+    .about-hero .hero-lead {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-2);
+      max-width: 560px;
+    }
 
-<!-- Open Graph (for sharing) -->
-<meta property="og:title" content="About Mecknown">
-<meta property="og:description" content="We build robotics, AI systems, and intelligent solutions for the future.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://mecknown.in/about">
-<meta property="og:image" content="https://mecknown.in/assets/logo.png">
+    .about-hero .hero-lead + .hero-lead { margin-top: 12px; }
 
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="favicon.ico">
+    /* Values grid — 3 columns, fixed */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 44px;
+    }
 
+    @media (max-width: 640px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .value-block { border-right: none !important; border-bottom: 1px solid var(--border); }
+    }
+
+    .value-block {
+      background: var(--surface);
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .value-block:last-child { border-right: none; }
+    .value-block:hover { background: var(--surface-hover); }
+
+    .value-num {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 30px;
+      color: var(--text-3);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .value-block h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .value-block p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+    /* Team */
+    .team-section { padding: 56px 5% !important; }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s, box-shadow 0.2s;
+    }
+    .member-card.show { opacity: 1; transform: translateY(0); }
+    .member-card:hover { border-color: var(--border-hover); box-shadow: 0 14px 36px rgba(0,0,0,0.5); }
+    .member-card:nth-child(1) { transition-delay: 0.06s; }
+    .member-card:nth-child(2) { transition-delay: 0.14s; }
+    .member-card:nth-child(3) { transition-delay: 0.22s; }
+
+    .member-img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+    .member-info { padding: 18px 20px; }
+    .member-info h3 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .member-role {
+      font-size: 11.5px; color: var(--text-3);
+      font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .member-info p { font-size: 12.5px; color: var(--text-2); line-height: 1.6; }
+
+    /* CTA */
+    .about-cta {
+      text-align: center;
+      padding: 60px 5% !important;
+      border-top: 1px solid var(--border);
+    }
+    .about-cta h2 { margin-bottom: 14px; }
+    .about-cta p { margin-bottom: 28px; max-width: 440px; margin-left: auto; margin-right: auto; font-size: 14px; }
+
+    @media (max-width: 600px) {
+      .about-hero { padding-top: 110px !important; }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- PAGE BACKGROUND CANVAS -->
 <canvas class="page-bg-canvas" id="about-canvas"></canvas>
 
-<!-- LOADER (MATCHED WITH INDEX) -->
 <div id="loader">
-  <img src="assets/logo.png" alt="Mecknown Loading" class="loader-logo">
+  <img src="assets/logo.png" alt="Loading" class="loader-logo">
 </div>
 
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- NAVBAR -->
 <nav>
   <div class="nav-brand">
-    <img src="assets/logo-nav.png" alt="Mecknown Logo" class="nav-logo">
+    <img src="assets/logo-nav.png" alt="Mecknown" class="nav-logo">
     <h1>Mecknown</h1>
   </div>
   <div class="menu-toggle" id="menu-toggle">
@@ -46,7 +139,7 @@
   <ul id="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="ai.html">Meck AI</a></li>
-    <li><a href="course.html">Course</a></li>
+    <li><a href="course.html">Courses</a></li>
     <li><a href="shop.html">Shop</a></li>
     <li><a href="services.html">Services</a></li>
     <li><a href="about.html" class="active">About</a></li>
@@ -54,225 +147,213 @@
   </ul>
 </nav>
 
-<section class="section">
-  <h2>About Mecknown</h2>
-
-  <p>
-    Mecknown is a future-focused innovation company specializing in robotics,
-    artificial intelligence, and embedded systems. We design and develop
-    intelligent solutions that bridge hardware and software to solve real-world problems.
+<!-- ABOUT HERO -->
+<section class="section about-hero">
+  <span class="section-label fade-in">The company</span>
+  <h2 class="fade-in">We engineer<br>the <em>intelligent</em> future</h2>
+  <p class="fade-in hero-lead">
+    Mecknown is a future-focused innovation company specialising in robotics, artificial intelligence,
+    and embedded systems. We design and develop intelligent solutions that bridge hardware and software
+    to solve real-world problems.
+  </p>
+  <p class="fade-in hero-lead">
+    Our mission is to engineer advanced technologies with precision, creativity, and a strong focus on
+    scalability — shaping the next generation of smart systems, one project at a time.
   </p>
 
-  <p style="margin-top:15px;">
-    Our mission is to engineer advanced technologies with precision, creativity,
-    and a strong focus on scalability — shaping the next generation of smart systems.
-  </p>
-
-  <!-- TEAM -->
-  <div class="team">
-
-    <!-- SHAZIM -->
-    
-
+  <div class="values-grid fade-in">
+    <div class="value-block">
+      <div class="value-num">01</div>
+      <h3>Precision</h3>
+      <p>Every system is designed with intention. We sweat the details so our solutions are reliable under real-world conditions.</p>
+    </div>
+    <div class="value-block">
+      <div class="value-num">02</div>
+      <h3>Curiosity</h3>
+      <p>We stay at the edge of what's possible — exploring emerging tech before it becomes mainstream.</p>
+    </div>
+    <div class="value-block">
+      <div class="value-num">03</div>
+      <h3>Craft</h3>
+      <p>Engineering is both science and art. We take pride in work that's as elegant as it is functional.</p>
+    </div>
   </div>
-
 </section>
 
+<!-- TEAM -->
+<section class="section team-section">
+  <div class="section-header fade-in" style="text-align:left;margin:0 0 0 0;max-width:100%;">
+    <span class="section-label">The people</span>
+    <h2 style="max-width:380px;">The team<br>behind the work</h2>
+  </div>
+
+  <div class="member-grid" id="teamGrid">
+
+    <!-- Add team members here -->
+    <div class="member-card">
+      <div style="width:100%;aspect-ratio:1;background:linear-gradient(135deg,#111113 0%,#1a1a1f 100%);display:flex;align-items:center;justify-content:center;">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div class="member-info">
+        <h3>Mecknown Team</h3>
+        <div class="member-role">Robotics &amp; AI Engineers</div>
+        <p>A passionate team pushing the boundaries of what's possible at the intersection of hardware and intelligence.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section about-cta">
+  <span class="section-label fade-in">Get in touch</span>
+  <h2 class="fade-in">Have something<br><em>in mind?</em></h2>
+  <p class="fade-in">Whether it's a project, a collaboration, or just a question — we'd love to hear from you.</p>
+  <div class="fade-in" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <a href="contact.html"><button class="primary-btn">Start a conversation</button></a>
+    <a href="services.html"><button class="secondary-btn">View services →</button></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-© 2026 Mecknown. All Rights Reserved.
+  <span>© 2026 Mecknown. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="services.html">Services</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html">Contact</a>
+  </div>
 </footer>
 
 <script>
-
-/* ===== LOADER (MATCH INDEX) ===== */
-window.addEventListener("load", function () {
-  const loader = document.getElementById("loader");
-
+/* ===== LOADER ===== */
+window.addEventListener('load', function () {
+  const loader = document.getElementById('loader');
   if (loader) {
-    document.body.style.overflow = "hidden";
-
-    setTimeout(() => {
-      loader.style.opacity = "0";
-    }, 100);
-
-    setTimeout(() => {
-      loader.style.display = "none";
-      document.body.style.overflow = "auto";
-    }, 500);
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => loader.style.opacity = '0', 120);
+    setTimeout(() => { loader.style.display = 'none'; document.body.style.overflow = ''; }, 540);
   }
 });
 
 /* ===== MOBILE MENU ===== */
-const toggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-
-if(toggle){
-  toggle.addEventListener("click", function(){
-    navLinks.classList.toggle("active");
-    toggle.classList.toggle("active");
+const toggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+if (toggle) {
+  toggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    toggle.classList.toggle('active');
+  });
+  document.addEventListener('click', e => {
+    if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
+      navLinks.classList.remove('active');
+      toggle.classList.remove('active');
+    }
   });
 }
 
-/* ===== SCROLL ANIMATION ===== */
-const members = document.querySelectorAll('.member');
+/* ===== OBSERVER ===== */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.1 });
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, index) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => {
-        entry.target.classList.add('show');
-      }, index * 200);
-    }
-  });
-}, { threshold: 0.2 });
+document.querySelectorAll('.fade-in, .member-card').forEach(el => observer.observe(el));
 
-members.forEach(member => observer.observe(member));
+/* ===== PAGE TRANSITIONS ===== */
+const transition = document.getElementById('pageTransition');
+document.querySelectorAll('a').forEach(link => {
+  if (link.href && !link.target && link.hostname === location.hostname) {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      transition.classList.add('active');
+      setTimeout(() => window.location = link.href, 280);
+    });
+  }
+});
+window.addEventListener('load', () => transition.classList.remove('active'));
 
-/* ===== ABOUT PAGE BLUEPRINT SCHEMATIC ORBITS ===== */
+/* ===== ABOUT CANVAS (SUBTLE SCHEMATIC ORBITS) ===== */
 (function() {
   const canvas = document.getElementById('about-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
-  
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
   const mouse = { x: null, y: null };
-  
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-  
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
-  
-  window.addEventListener('mouseleave', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-  
-  class Schematic {
+
+  window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+  class Ring {
     constructor(x, y, r) {
-      this.x = x;
-      this.y = y;
-      this.baseR = r;
-      this.r = r;
+      this.x = x; this.y = y; this.baseR = r; this.r = r;
       this.angle = Math.random() * Math.PI * 2;
-      this.speed = (Math.random() - 0.5) * 0.002 + 0.0005;
-      
-      this.vx = (Math.random() - 0.5) * 0.25;
-      this.vy = (Math.random() - 0.5) * 0.25;
+      this.speed = (Math.random() - 0.5) * 0.002 + 0.0004;
+      this.vx = (Math.random() - 0.5) * 0.2;
+      this.vy = (Math.random() - 0.5) * 0.2;
     }
-    
     update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      
-      if (this.x < -this.r) this.x = width + this.r;
-      if (this.x > width + this.r) this.x = -this.r;
-      if (this.y < -this.r) this.y = height + this.r;
-      if (this.y > height + this.r) this.y = -this.r;
-      
-      let speedMultiplier = 1;
-      
-      if (mouse.x !== null && mouse.y !== null) {
-        const dx = mouse.x - this.x;
-        const dy = mouse.y - this.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 250) {
-          const force = (250 - dist) / 250;
-          speedMultiplier = 1 + force * 4;
-          this.r = this.baseR + force * 15;
+      this.x += this.vx; this.y += this.vy;
+      if (this.x < -this.r) this.x = W + this.r;
+      if (this.x > W + this.r) this.x = -this.r;
+      if (this.y < -this.r) this.y = H + this.r;
+      if (this.y > H + this.r) this.y = -this.r;
+
+      if (mouse.x !== null) {
+        const dx = mouse.x - this.x, dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 220) {
+          const f = (220 - dist) / 220;
+          this.r = this.baseR + f * 12;
+          this.angle += this.speed * (1 + f * 3);
         } else {
-          this.r += (this.baseR - this.r) * 0.1;
+          this.r += (this.baseR - this.r) * 0.08;
+          this.angle += this.speed;
         }
       } else {
-        this.r += (this.baseR - this.r) * 0.1;
+        this.r += (this.baseR - this.r) * 0.08;
+        this.angle += this.speed;
       }
-      
-      this.angle += this.speed * speedMultiplier;
     }
-    
     draw() {
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.022)';
       ctx.lineWidth = 0.5;
-      
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-      ctx.stroke();
-      
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2); ctx.stroke();
+
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.015)';
-      ctx.setLineDash([5, 10]);
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r * 0.7, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.012)';
+      ctx.setLineDash([4, 10]);
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.r * 0.65, 0, Math.PI*2); ctx.stroke();
       ctx.restore();
-      
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r * 1.15, 0, Math.PI * 2);
-      ctx.stroke();
-      
+
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.r * 1.12, 0, Math.PI*2); ctx.stroke();
+
       ctx.save();
       ctx.translate(this.x, this.y);
       ctx.rotate(this.angle);
-      
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
-      ctx.beginPath();
-      ctx.moveTo(0, -this.r - 8);
-      ctx.lineTo(0, -this.r + 8);
-      ctx.stroke();
-      
-      ctx.beginPath();
-      ctx.moveTo(0, this.r - 8);
-      ctx.lineTo(0, this.r + 8);
-      ctx.stroke();
-      
-      ctx.beginPath();
-      ctx.moveTo(-this.r - 8, 0);
-      ctx.lineTo(-this.r + 8, 0);
-      ctx.stroke();
-      
-      ctx.beginPath();
-      ctx.moveTo(this.r - 8, 0);
-      ctx.lineTo(this.r + 8, 0);
-      ctx.stroke();
-      
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.01)';
-      ctx.beginPath();
-      ctx.moveTo(0, -this.r * 0.4);
-      ctx.lineTo(0, this.r * 0.4);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(-this.r * 0.4, 0);
-      ctx.lineTo(this.r * 0.4, 0);
-      ctx.stroke();
-      
+      ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+      [[-this.r, -8, -this.r, 8],[this.r, -8, this.r, 8],[-8, -this.r, 8, -this.r],[-8, this.r, 8, this.r]].forEach(([x1,y1,x2,y2]) => {
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      });
       ctx.restore();
     }
   }
-  
-  const schematics = [
-    new Schematic(width * 0.2, height * 0.3, 100),
-    new Schematic(width * 0.8, height * 0.25, 140),
-    new Schematic(width * 0.35, height * 0.75, 120),
-    new Schematic(width * 0.65, height * 0.8, 80)
-  ];
-  
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-    schematics.forEach(s => {
-      s.update();
-      s.draw();
-    });
-    requestAnimationFrame(animate);
-  }
-  animate();
-})();
 
+  const rings = [
+    new Ring(W * 0.15, H * 0.3, 90),
+    new Ring(W * 0.82, H * 0.22, 130),
+    new Ring(W * 0.4, H * 0.78, 110),
+    new Ring(W * 0.7, H * 0.75, 70)
+  ];
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    rings.forEach(r => { r.update(); r.draw(); });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
 </script>
 
 </body>
