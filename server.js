@@ -5,18 +5,23 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
-app.use(express.json());
+app.disable("x-powered-by");
+app.use(express.json({ limit: "128kb" }));
 
 // Serve static frontend files
-app.use(express.static(__dirname));
+app.use((req, res, next) => {
+  if (/^\/(?:server\.js|package(?:-lock)?\.json|node_modules(?:\/|$)|api(?:\/|$))/i.test(req.path) && !(req.method === "POST" && req.path === "/api/chat")) return res.sendStatus(404);
+  next();
+});
+app.use(express.static(__dirname, { dotfiles: "deny" }));
 
 // POST /api/chat endpoint
 app.post('/api/chat', async (req, res) => {
   const { message, history } = req.body;
-  const apiKey = process.env.GROQ_API_KEY || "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"; // fallback or env
+  const apiKey = process.env.GROQ_API_KEY; // fallback or env
 
-  if (!message) {
+  if (!apiKey) return res.status(503).json({ error: "AI service not configured" });
+  if (typeof message !== "string" || !message.trim() || message.length > 8000) {
     return res.status(400).json({ error: "Message is required" });
   }
 
@@ -32,7 +37,7 @@ app.post('/api/chat', async (req, res) => {
     ];
 
     if (history && Array.isArray(history)) {
-      messages.push(...history);
+      messages.push(...history.filter(m => m && ["user", "assistant"].includes(m.role) && typeof m.content === "string").slice(-20).map(m => ({ role: m.role, content: m.content.slice(0, 8000) })));
     }
 
     messages.push({ role: "user", content: message });
@@ -53,7 +58,7 @@ app.post('/api/chat', async (req, res) => {
     if (data.choices && data.choices[0] && data.choices[0].message) {
       res.json({ response: data.choices[0].message.content });
     } else {
-      res.status(500).json({ error: "Invalid response from AI model", details: data });
+      res.status(500).json({ error: "Invalid response from AI model" });
     }
   } catch (error) {
     console.error("Backend Error:", error);
