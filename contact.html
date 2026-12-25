@@ -1,441 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <title>Contact Mecknown | Robotics &amp; AI Services</title>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact Mecknown for robotics, AI, and development services.">
-  <meta name="author" content="Mecknown">
-  <link rel="canonical" href="https://mecknown.in/contact">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Mecknown</title>
+  <meta name="description" content="Contact Mecknown about engineering projects, workshops, and electronics orders.">
+  <link rel="canonical" href="https://www.mecknown.in/contact">
+  <meta property="og:title" content="Contact | Mecknown">
+  <meta property="og:description" content="Contact Mecknown about engineering projects, workshops, and electronics orders.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mecknown.in/contact">
+  <meta property="og:image" content="https://www.mecknown.in/assets/logo.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151716">
   <link rel="icon" href="favicon.ico">
-
-  <!-- Firebase -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-
-  <style>
-    .contact-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 110px 24px 70px;
-    }
-
-    .contact-panel {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      max-width: 900px;
-      width: 100%;
-      align-items: start;
-    }
-
-    .contact-info {
-      padding-top: 8px;
-    }
-
-    .contact-info h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      margin-bottom: 20px;
-    }
-
-    .contact-info p {
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--text-2);
-      margin-bottom: 36px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .contact-link-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .contact-link-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .contact-link-row span {
-      font-size: 13.5px;
-      color: var(--text-2);
-    }
-
-    /* Form card */
-    .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 30px;
-    }
-
-    .form-card h3 {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 20px;
-      font-weight: 400;
-      margin-bottom: 6px;
-    }
-
-    .form-card .sub {
-      font-size: 13px;
-      color: var(--text-3);
-      margin-bottom: 24px;
-    }
-
-    .form-card form {
-      gap: 10px;
-    }
-
-    .form-card input,
-    .form-card textarea {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    .form-card input:focus,
-    .form-card textarea:focus {
-      border-color: rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .form-card textarea {
-      min-height: 100px;
-    }
-
-    .send-btn {
-      width: 100%;
-      padding: 11px;
-      background: var(--text);
-      color: #000;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all var(--transition);
-      margin-top: 4px;
-    }
-
-    .send-btn:hover {
-      background: #d4d4d8;
-    }
-
-    .send-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* Login card */
-    .login-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .login-card input {
-      font-size: 14px;
-    }
-
-    .divider-line {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 2px 0;
-    }
-
-    .divider-line::before,
-    .divider-line::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .divider-line span {
-      font-size: 11px;
-      color: var(--text-3);
-      white-space: nowrap;
-    }
-
-    .google-btn {
-      width: 100%;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-2);
-      font-size: 14px;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .google-btn:hover {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text);
-      border-color: var(--border-hover);
-    }
-
-    .user-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      margin-bottom: 4px;
-    }
-
-    .user-row span {
-      font-size: 13px;
-      color: var(--text-2);
-    }
-
-    .logout-btn {
-      font-size: 12px;
-      color: #ef4444;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-weight: 500;
-      padding: 0;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    @media (max-width: 700px) {
-      .contact-panel {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .contact-info {
-        padding-top: 0;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js" defer></script>
+  <script src="contact.js" defer></script>
 </head>
-
 <body>
-
-  <!-- NAVBAR -->
-  <nav>
-    <div class="nav-brand">
-      <img src="assets/logo-nav.png" alt="Mecknown" class="nav-logo">
-      <h1>Mecknown</h1>
-    </div>
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span><span></span><span></span>
-    </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
     <ul id="nav-links">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
       <li><a href="course.html">Courses</a></li>
       <li><a href="shop.html">Shop</a></li>
-      <li><a href="services.html">Services</a></li>
+      <li><a href="ai.html">Meck AI</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="contact.html" aria-current="page" class="nav-contact">Contact <span aria-hidden="true">↗</span></a></li>
     </ul>
   </nav>
-
-  <div class="contact-wrap">
-    <div class="contact-panel">
-
-      <!-- Left: Info -->
-      <div class="contact-info fade-in">
-        <span class="section-label">Get in touch</span>
-        <h2>Let's build<br>something<br><em>great together</em></h2>
-        <p>Have a project, an idea, or just a question? Drop us a message and we'll get back to you.</p>
-
-        <div class="contact-links">
-          <div class="contact-link-row">
-            <div class="contact-link-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-2)" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-            </div>
-            <span>mecknown@gmail.com</span>
-          </div>
-          <div class="contact-link-row">
-            <div class="contact-link-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-2)" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </div>
-            <span>GLOBAL</span>
-          </div>
+</header>
+<main id="main" class="site-main" tabindex="-1">
+<div class="contact-grid">
+    <header class="inner-header">
+      <h1>Contact Mecknown</h1>
+      <p>Talk to us about an engineering project, a course, or an order.</p>
+      <p><a class="underlined" href="mailto:mecknown@gmail.com">mecknown@gmail.com</a></p>
+    </header>
+    <section class="card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Send an inquiry</h2>
+      <p>Sign in to send an inquiry through this form, or email us directly.</p>
+      <form id="login-form" class="field-grid" hidden>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <div class="form-actions">
+          <button class="primary-btn" value="sign-in">Sign in</button>
+          <button class="secondary-btn" value="sign-up">Create account</button>
         </div>
-      </div>
-
-      <!-- Right: Form / Login -->
-      <div class="form-card fade-in">
-
-        <!-- LOGIN -->
-        <div id="loginCard" class="login-card">
-          <h3>Sign in first</h3>
-          <p class="sub">We use sign-in to prevent spam and keep conversations genuine.</p>
-
-          <input id="loginEmail" type="email" placeholder="Email address">
-          <input id="loginPass" type="password" placeholder="Password">
-          <button class="send-btn" onclick="emailLogin(this)">Continue with Email</button>
-
-          <div class="divider-line"><span>or</span></div>
-
-          <button class="google-btn" onclick="googleLogin(this)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                fill="#4285F4" />
-              <path
-                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                fill="#34A853" />
-              <path
-                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                fill="#FBBC05" />
-              <path
-                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                fill="#EA4335" />
-            </svg>
-            Continue with Google
-          </button>
-        </div>
-
-        <!-- CONTACT FORM -->
-        <div id="contactCard" class="hidden">
-          <h3>Send a message</h3>
-          <p class="sub" id="userInfo"></p>
-
-          <form id="contactForm">
-            <input name="name" placeholder="Your name" required>
-            <input name="email" id="userEmail" placeholder="Email" required>
-            <textarea name="message" placeholder="Tell us about your project or question…" rows="4"></textarea>
-            <button id="submitBtn" class="send-btn" type="submit">Send Message →</button>
-          </form>
-        </div>
-
-      </div>
-    </div>
+        <button type="button" class="secondary-btn" id="google-login">Continue with Google</button>
+      </form>
+      <form id="contact-form" class="field-grid" hidden>
+        <div class="form-actions"><span id="contact-user"></span><button type="button" id="sign-out" class="secondary-btn">Sign out</button></div>
+        <label>Your name <input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Message <textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+        <button class="primary-btn">Send inquiry</button>
+      </form>
+      <p id="contact-status" role="status"></p>
+    </section>
   </div>
-
-  <!-- FOOTER -->
-  <footer>
-    <span>© 2026 Mecknown. All rights reserved.</span>
-    <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-    </div>
-  </footer>
-
-  <script>
-    /* ===== MOBILE MENU ===== */
-    const toggle = document.getElementById('menu-toggle');
-    const navLinks = document.getElementById('nav-links');
-    if (toggle) {
-      toggle.addEventListener('click', () => { navLinks.classList.toggle('active'); toggle.classList.toggle('active'); });
-      document.addEventListener('click', e => {
-        if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
-          navLinks.classList.remove('active'); toggle.classList.remove('active');
-        }
-      });
-    }
-
-    /* ===== OBSERVER ===== */
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    /* ===== FIREBASE ===== */
-    try {
-      firebase.initializeApp({
-        apiKey: "AIzaSyDyh1Bi_29TpEG-_N3QijtxB7rdjLdHy3M",
-        authDomain: "mecknownshop.firebaseapp.com",
-        projectId: "mecknownshop"
-      });
-    } catch { }
-
-    const auth = firebase.auth();
-    const loginCard = document.getElementById('loginCard');
-    const contactCard = document.getElementById('contactCard');
-    const userInfo = document.getElementById('userInfo');
-    const userEmail = document.getElementById('userEmail');
-
-    auth.onAuthStateChanged(user => {
-      if (user) {
-        loginCard.classList.add('hidden');
-        contactCard.classList.remove('hidden');
-        userInfo.innerHTML = `Signed in as <strong>${user.email}</strong> — <button class="logout-btn" onclick="logout()">Sign out</button>`;
-        userEmail.value = user.email;
-        userEmail.readOnly = true;
-      }
-    });
-
-    function emailLogin(btn) {
-      btn.disabled = true; btn.textContent = 'Signing in…';
-      const email = document.getElementById('loginEmail').value;
-      const pass = document.getElementById('loginPass').value;
-      if (!email || !pass) { alert('Please fill in both fields.'); btn.disabled = false; btn.textContent = 'Continue with Email'; return; }
-      auth.signInWithEmailAndPassword(email, pass)
-        .catch(() => auth.createUserWithEmailAndPassword(email, pass))
-        .finally(() => { btn.disabled = false; btn.textContent = 'Continue with Email'; });
-    }
-
-    function googleLogin(btn) {
-      btn.disabled = true;
-      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).finally(() => btn.disabled = false);
-    }
-
-    function logout() { auth.signOut().then(() => location.reload()); }
-
-    /* ===== FORM ===== */
-    let sending = false;
-    document.getElementById('contactForm')?.addEventListener('submit', e => {
-      e.preventDefault();
-      if (sending) return;
-      sending = true;
-      const btn = document.getElementById('submitBtn');
-      btn.textContent = 'Sending…'; btn.disabled = true;
-
-      const fd = new FormData(e.target);
-      fd.append('sheet', 'Contact');
-
-      fetch('https://script.google.com/macros/s/AKfycbz4NzPug47y38qVTu9LiDLwp2a9X6J7Iygmq5qQUktEUjyEKp5R7FG5L_0XhMfFApVI/exec', {
-        method: 'POST', body: fd
-      })
-        .then(() => { alert('Message sent! We\'ll get back to you soon.'); e.target.reset(); })
-        .catch(() => alert('Something went wrong. Please try again.'))
-        .finally(() => { sending = false; btn.textContent = 'Send Message →'; btn.disabled = false; });
-    });
-  </script>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="course.html">Courses</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <small>© 2026 Mecknown</small>
+  </div>
+</footer>
 
 </body>
-
 </html>

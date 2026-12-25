@@ -1,310 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <title>Mecknown Services | Robotics, AI &amp; Development</title>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore Mecknown services including robotics engineering, AI development, web and app solutions, and educational AI.">
-  <meta name="author" content="Mecknown">
-  <meta property="og:title" content="Mecknown Services">
-  <meta property="og:description" content="Robotics, AI, and software solutions built for the future.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Services | Mecknown</title>
+  <meta name="description" content="Work with Mecknown on robotics, embedded systems, automation, AI, web applications and STEM education.">
+  <link rel="canonical" href="https://www.mecknown.in/services">
+  <meta property="og:title" content="Engineering Services | Mecknown">
+  <meta property="og:description" content="Work with Mecknown on robotics, embedded systems, automation, AI, web applications and STEM education.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mecknown.in/services">
-  <meta property="og:image" content="https://mecknown.in/assets/logo.png">
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:url" content="https://www.mecknown.in/services">
+  <meta property="og:image" content="https://www.mecknown.in/assets/logo.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151716">
   <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
 
-  <style>
-    .services-hero {
-      padding-top: 104px !important;
-      padding-bottom: 24px !important;
-    }
-
-    .services-hero h2 { margin-bottom: 12px; font-size: clamp(28px, 4.2vw, 44px); }
-    .services-hero p { font-size: 14.5px; line-height: 1.65; max-width: 520px; }
-
-    /* Services cards 2x2 grid */
-    .services-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
-    }
-
-    .service-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-    }
-
-    .service-row:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-    }
-
-    .service-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .service-num {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 24px;
-      color: var(--text-3);
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    .service-arrow {
-      color: var(--text-3);
-      font-size: 16px;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-
-    .service-row:hover .service-arrow {
-      color: var(--text);
-      transform: translateX(3px);
-    }
-
-    .service-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .service-content h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
-    .service-content p { font-size: 13px; color: var(--text-2); line-height: 1.6; flex: 1; }
-
-    .service-tags {
-      display: flex; flex-wrap: wrap;
-      gap: 5px; margin-top: 14px;
-    }
-
-    .tag {
-      font-size: 10.5px; font-weight: 500;
-      letter-spacing: 0.03em;
-      padding: 2px 8px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--text-3);
-    }
-
-    @media (max-width: 600px) {
-      .services-list { grid-template-columns: 1fr; }
-      .service-row { padding: 20px; }
-      .services-hero { padding-top: 96px !important; }
-    }
-
-    /* CTA */
-    .services-cta {
-      text-align: center;
-      padding: 44px 24px !important;
-      border-top: 1px solid var(--border);
-      margin-top: 20px;
-    }
-    .services-cta h2 { margin-bottom: 10px; }
-    .services-cta p { max-width: 420px; margin: 0 auto 20px; font-size: 13.5px; }
-  </style>
 </head>
-
 <body>
-
-<canvas class="page-bg-canvas" id="services-canvas"></canvas>
-
-<!-- NAVBAR -->
-<nav>
-  <div class="nav-brand">
-    <img src="assets/logo-nav.png" alt="Mecknown" class="nav-logo">
-    <h1>Mecknown</h1>
-  </div>
-  <div class="menu-toggle" id="menu-toggle">
-    <span></span><span></span><span></span>
-  </div>
-  <ul id="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="course.html">Courses</a></li>
-    <li><a href="shop.html">Shop</a></li>
-    <li><a href="services.html" class="active">Services</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="section services-hero fade-in">
-  <span class="section-label">What we do</span>
-  <h2>Solutions built for<br><em>real impact</em></h2>
-  <p>
-    We build robotics, AI, and software systems designed to perform under real conditions.
-    Not prototypes — production-ready technology.
-  </p>
-</section>
-
-<!-- SERVICES -->
-<section class="section" style="padding-top:0 !important;">
-  <div class="services-list fade-in">
-
-    <div class="service-row" onclick="window.location='contact.html'">
-      <div class="service-top">
-        <span class="service-num">01</span>
-        <span class="service-arrow">→</span>
-      </div>
-      <div class="service-content">
-        <h3>Robotics Engineering</h3>
-        <p>End-to-end design and development of robotic systems — from concept and hardware selection to firmware, automation, and sensors.</p>
-        <div class="service-tags">
-          <span class="tag">Embedded Systems</span>
-          <span class="tag">Automation</span>
-          <span class="tag">Firmware</span>
-          <span class="tag">Sensors</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="service-row" onclick="window.location='contact.html'">
-      <div class="service-top">
-        <span class="service-num">02</span>
-        <span class="service-arrow">→</span>
-      </div>
-      <div class="service-content">
-        <h3>Intelligent Software</h3>
-        <p>Custom software systems, computer vision pipelines, and intelligent automated workflows tailored precisely to your use case.</p>
-        <div class="service-tags">
-          <span class="tag">Computer Vision</span>
-          <span class="tag">Algorithms</span>
-          <span class="tag">Automation</span>
-          <span class="tag">Data</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="service-row" onclick="window.location='contact.html'">
-      <div class="service-top">
-        <span class="service-num">03</span>
-        <span class="service-arrow">→</span>
-      </div>
-      <div class="service-content">
-        <h3>Web &amp; App Development</h3>
-        <p>Modern, performant applications for businesses and startups — built with clean architecture, great UX, and an obsessive focus on reliability.</p>
-        <div class="service-tags">
-          <span class="tag">Web Apps</span>
-          <span class="tag">APIs</span>
-          <span class="tag">Dashboards</span>
-          <span class="tag">Cloud</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="service-row" onclick="window.location='contact.html'">
-      <div class="service-top">
-        <span class="service-num">04</span>
-        <span class="service-arrow">→</span>
-      </div>
-      <div class="service-content">
-        <h3>Educational Tech Solutions</h3>
-        <p>Smart tools, robotics kits, and interactive STEM learning platforms designed to transform and simplify modern technical education.</p>
-        <div class="service-tags">
-          <span class="tag">EdTech</span>
-          <span class="tag">STEM Kits</span>
-          <span class="tag">Interactive</span>
-          <span class="tag">Workshops</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="section services-cta">
-  <span class="section-label fade-in">Let's work together</span>
-  <h2 class="fade-in">Have a project in mind?</h2>
-  <p class="fade-in">Tell us what you're building. We'll figure out the best way to make it real.</p>
-  <div class="fade-in">
-    <a href="contact.html"><button class="primary-btn">Start the conversation →</button></a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <span>© 2026 Mecknown. All rights reserved.</span>
-  <div class="footer-links">
-    <a href="about.html">About</a>
-    <a href="shop.html">Shop</a>
-    <a href="contact.html">Contact</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+    <ul id="nav-links">
+      <li><a href="services.html" aria-current="page">Services</a></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ai.html">Meck AI</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-contact">Contact <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="site-main" tabindex="-1">
+  <header class="page-heading editorial-layout">
+    <h1>Engineering services</h1>
+    <div><p>From a prototype to a working system, we can help with the hardware, firmware and software your project needs.</p><a class="primary-btn" href="contact.html">Tell us about your project <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <section class="service-list" aria-label="Engineering disciplines">
+    <article class="service-row"><h2>Robotics &amp; embedded systems</h2><p>Hardware selection, sensor integration, firmware and automation for robotic systems.</p></article>
+    <article class="service-row"><h2>AI &amp; computer vision</h2><p>Computer vision, data pipelines and automated workflows tailored to your application.</p></article>
+    <article class="service-row"><h2>Web &amp; app development</h2><p>Interfaces, dashboards and APIs for connected devices and standalone applications.</p></article>
+    <article class="service-row"><h2>STEM education</h2><p>Hands-on robotics kits, workshops and interactive tools for technical learning.</p></article>
+  </section>
+  <aside class="inline-callout"><div><h2>See what we’ve built</h2><p>Explore our work in agricultural monitoring and connected systems.</p></div><a class="secondary-btn" href="index.html#projects">Selected projects <span aria-hidden="true">↗</span></a></aside>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="course.html">Courses</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <small>© 2026 Mecknown</small>
   </div>
 </footer>
-
-<script>
-/* ===== MOBILE MENU ===== */
-const toggle = document.getElementById('menu-toggle');
-const navLinks = document.getElementById('nav-links');
-if (toggle) {
-  toggle.addEventListener('click', () => { navLinks.classList.toggle('active'); toggle.classList.toggle('active'); });
-  document.addEventListener('click', e => {
-    if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
-      navLinks.classList.remove('active'); toggle.classList.remove('active');
-    }
-  });
-}
-
-/* ===== OBSERVER ===== */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
-}, { threshold: 0.1 });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-/* ===== RADAR CANVAS ===== */
-(function() {
-  const canvas = document.getElementById('services-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W = canvas.width = window.innerWidth;
-  let H = canvas.height = window.innerHeight;
-  const mouse = { x: null, y: null };
-
-  window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
-  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
-
-  let angle = 0;
-  function tick() {
-    ctx.clearRect(0, 0, W, H);
-    const cx = mouse.x ?? W / 2;
-    const cy = mouse.y ?? H / 2;
-
-    ctx.strokeStyle = 'rgba(255,255,255,0.018)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(angle) * Math.max(W, H), cy + Math.sin(angle) * Math.max(W, H));
-    ctx.stroke();
-
-    for (let r = 60; r < Math.max(W, H); r += 130) {
-      const a = Math.max(0, 0.018 * (1 - r / Math.max(W, H)));
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255,255,255,${a})`;
-      ctx.stroke();
-    }
-
-    angle += 0.0035;
-    requestAnimationFrame(tick);
-  }
-  tick();
-})();
-</script>
 
 </body>
 </html>

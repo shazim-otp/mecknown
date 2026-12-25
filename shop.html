@@ -1,428 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="description" content="Shop Arduino, sensors, and robotics components at affordable prices. Fast ordering via WhatsApp.">
-<meta name="keywords" content="Arduino, robotics, sensors, electronics shop, buy Arduino India">
-<meta name="author" content="Mecknown">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="favicon.ico">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-
-<!-- ONLY SHOWING FIXED CSS + SMALL HTML CHANGE + JS CHANGE -->
-
-<style>
-
-
-
-.cart-icon{
-position:relative !important;
-transform:none !important;
-}
-
-.menu-toggle{
-position:relative !important;
-}
-
-/* ===== OVERLAY FIX (FIXED ERROR) ===== */
-.overlay{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,0.5);
-backdrop-filter:blur(3px);
-opacity:0;
-pointer-events:none;
-transition:0.3s;
-z-index:2000;
-}
-
-.overlay.active{
-opacity:1;
-pointer-events:auto;
-}
-
-/* ===== FIX CART PANEL (SMOOTH) ===== */
-.cart-panel{
-position:fixed !important;
-top:0;
-left:0;
-transform:translateX(-110%);
-width:300px;
-height:100%;
-background:#111;
-padding:20px;
-transition:0.3s ease;
-z-index:4000;
-overflow-y:auto;
-}
-
-.cart-panel.active{
-transform:translateX(0);
-}
-
-/* ===== FIX POPUP (CENTER) ===== */
-.address-popup{
-position:fixed !important;
-inset:0;
-display:none;
-justify-content:center;
-align-items:center;
-z-index:5000;
-}
-
-.address-popup.active{
-display:flex !important;
-}
-
-.address-box{
-background:#111;
-padding:25px;
-border-radius:12px;
-width:90%;
-max-width:350px;
-}
-
-/* ===== SUCCESS FIX ===== */
-.success{
-position:fixed;
-inset:0;
-display:none;
-justify-content:center;
-align-items:center;
-z-index:6000;
-}
-
-.success.active{
-display:flex;
-}
-
-/* ===== PERFORMANCE BOOST ===== */
-.hero-img,
-.card{
-will-change:transform;
-transform:translateZ(0);
-}
-
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics Shop | Mecknown</title>
+  <meta name="description" content="Explore robotics kits, microcontroller boards and sensors from Mecknown.">
+  <link rel="canonical" href="https://www.mecknown.in/shop">
+  <meta property="og:title" content="Electronics Shop | Mecknown">
+  <meta property="og:description" content="Explore robotics kits, microcontroller boards and sensors from Mecknown.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mecknown.in/shop">
+  <meta property="og:image" content="https://www.mecknown.in/assets/logo.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151716">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="shop.js" defer></script>
 </head>
-
-<body class="shop-page">
-
-<!-- NAVBAR -->
-<nav>
-<div class="cart-icon" onclick="toggleCart()">
-🛒<span class="cart-count" id="cartCount">0</span>
-</div>
-
-<div class="nav-brand">
-  <img src="assets/logo-nav.png" alt="Mecknown Logo" class="nav-logo">
-  <h1>Mecknown</h1>
-</div>
-
-<div class="menu-toggle" id="menu-toggle">
-<span></span><span></span><span></span>
-</div>
-
-<ul id="nav-links">
-<li><a href="index.html">Home</a></li>
-<li><a href="course.html">Course</a></li>
-<li><a href="shop.html" class="active">Shop</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="contact.html">Contact</a></li>
-</ul>
-</nav>
-
-<!-- OVERLAY -->
-<div class="overlay" id="overlay"></div>
-
-<!-- HERO -->
-<section class="hero">
-<div class="hero-row">
-<img src="assets/arduinoq.png" class="hero-img" id="arduinoHero" loading="lazy">
-<img src="assets/esp32.png" class="hero-img" id="espHero" loading="lazy">
-<img src="assets/stm32.png" class="hero-img" id="stmHero" loading="lazy">
-</div>
-
-<h1 id="heroText">Mecknown Robotics Store(under work)</h1>
-<p id="heroSub">Build • Learn • Innovate with Electronics</p>
-</section>
-
-<!-- CART -->
-<div class="cart-panel" id="cartPanel">
-<h3>Your Cart</h3>
-<div id="cartItems"></div>
-<div class="total" id="total">Total: 0</div>
-<button class="checkout" onclick="openAddressPopup()">Checkout</button>
-</div>
-
-<!-- PRODUCTS -->
-<section class="products" id="products"></section>
-
-<!-- ADDRESS POPUP -->
-<div class="address-popup" id="addressPopup">
-<div class="address-box">
-<h3>Checkout</h3>
-<input id="nameInput" placeholder="Name">
-<input id="phoneInput" placeholder="Phone">
-<input id="addressInput" placeholder="Address">
-<div class="error" id="errorMsg"></div>
-<button onclick="submitOrder()">Confirm</button>
-<button onclick="closeAddressPopup()" style="background:#fff">Cancel</button>
-</div>
-</div>
-
-<!-- SUCCESS -->
-<div class="success" id="successBox">
-<div class="success-box"><h2>Order Placed ✅</h2></div>
-</div>
-
-<script>
-
-/* ===== DATA ===== */
-let products=[];
-let cart=JSON.parse(localStorage.getItem('cart'))||[];
-
-/* ===== ELEMENTS ===== */
-const toggle=document.getElementById('menu-toggle');
-const navLinks=document.getElementById('nav-links');
-const cartPanel=document.getElementById('cartPanel');
-const overlay=document.getElementById('overlay');
-
-const cartItems=document.getElementById('cartItems');
-const cartCount=document.getElementById('cartCount');
-const totalDiv=document.getElementById('total');
-
-/* ===== FORMAT ₹ ===== */
-function formatPrice(num){
-return "₹"+Number(num).toLocaleString('en-IN');
-}
-
-/* ===== HERO ANIMATION (OPTIMIZED) ===== */
-window.addEventListener("load",()=>{
-requestAnimationFrame(()=>{
-setTimeout(()=>arduinoHero.classList.add("show"),200);
-setTimeout(()=>espHero.classList.add("show"),500);
-setTimeout(()=>stmHero.classList.add("show"),800);
-setTimeout(()=>heroText.classList.add("show"),1200);
-setTimeout(()=>heroSub.classList.add("show"),1500);
-});
-});
-
-/* ===== MENU ===== */
-toggle.addEventListener("click",()=>{
-const isOpen = navLinks.classList.toggle("active");
-cartPanel.classList.remove('active');
-overlay.classList.toggle("active", isOpen);
-document.body.classList.toggle("menu-open", isOpen);
-});
-
-/* ===== CART ===== */
-function toggleCart(){
-const isOpen = cartPanel.classList.toggle('active');
-navLinks.classList.remove('active');
-overlay.classList.toggle('active', isOpen);
-document.body.classList.toggle("cart-open", isOpen);
- 
-}
-
-/* ===== OVERLAY CLOSE ===== */
-overlay.addEventListener('click',()=>{
-cartPanel.classList.remove('active');
-navLinks.classList.remove('active');
-overlay.classList.remove('active');
-  document.body.classList.remove("cart-open","menu-open");
-  document.body.classList.remove("cart-open");
-});
-
-/* ===== CART LOGIC ===== */
-function updateCart(){
-cartItems.innerHTML='';
-let total=0;
-
-cart.forEach((i,index)=>{
-total+=i.price*i.qty;
-
-cartItems.innerHTML+=`
-     <div>
-       ${i.name} x${i.qty}
-       <div class='qty'>
-         <button onclick='changeQty(${index},-1)'>-</button>
-         ${i.qty}
-         <button onclick='changeQty(${index},1)'>+</button>
-       </div>
-       <div>${formatPrice(i.price*i.qty)}</div>
-     </div>`;
-});
-
-totalDiv.textContent='Total: '+formatPrice(total);
-cartCount.textContent = cart.reduce((sum,i)=>sum+i.qty,0);
-}
-
-function addToCart(name,priceStr){
-const price=parseFloat(priceStr.replace(/[^0-9.]/g,''))||0;
-const ex=cart.find(i=>i.name===name);
-if(ex) ex.qty++;
-else cart.push({name,price,qty:1});
-localStorage.setItem('cart',JSON.stringify(cart));
-updateCart();
-}
-
-function changeQty(i,val){
-cart[i].qty+=val;
-if(cart[i].qty<=0) cart.splice(i,1);
-localStorage.setItem('cart',JSON.stringify(cart));
-updateCart();
-}
-
-/* ===== POPUP ===== */
-function openAddressPopup(){
-if(cart.length===0) return alert('Cart empty');
-
-const popup = document.getElementById('addressPopup');
-popup.classList.add('active');
-
-cartPanel.classList.remove('active');
-overlay.classList.remove('active');
-document.body.classList.remove("cart-open");
-}
-
-function closeAddressPopup(){
-document.getElementById('addressPopup').classList.remove('active');
-}
-
-/* ===== WHATSAPP ORDER ===== */
-function submitOrder(){
-const name=nameInput.value;
-const phone=phoneInput.value;
-const address=addressInput.value;
-
-if(!name||!phone||!address){
-errorMsg.textContent='Fill all fields';
-return;
-}
-
-const orderId='ORD-'+Date.now();
-
-let msg=`Order ID:${orderId}%0AName:${name}%0APhone:${phone}%0AAddress:${address}%0A`;
-cart.forEach(i=>msg+=`${i.name} x${i.qty} - ₹${i.price*i.qty}%0A`);
-
-window.open(`https://wa.me/918129991353?text=${msg}`);
-
-document.getElementById('successBox').style.display='flex';
-
-setTimeout(()=>{
-document.getElementById('successBox').style.display='none';
-cart=[];
-localStorage.setItem('cart','[]');
-updateCart();
-},2000);
-}
-
-updateCart();
-
-/* ===== LOAD PRODUCTS (OPTIMIZED) ===== */
-const SUPABASE_URL = "https://jlluaxbraqoyumgkfxyt.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsbHVheGJyYXFveXVtZ2tmeHl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4MDA5OTgsImV4cCI6MjA5MTM3Njk5OH0.z2i1oL-VVNyBu3SSY5nr2lJ5Zh7GE3hIOzMHHSTAxUw";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-async function load(){
-  const { data, error } = await supabaseClient.from('products').select('*');
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
-  products = data;
-
-  const c=document.getElementById('products');
-  c.innerHTML='';
-
-  products.forEach(p=>{
-    c.innerHTML+=`
-      <div class='card'>
-        <img src='${p.img}' loading="lazy">
-        <h3>${p.name}</h3>
-        <p>${formatPrice(p.price)}</p>
-        <button class="add-btn" onclick="addToCart('${p.name}','${p.price}')">Add to Cart</button>
-      </div>`;
-  });
-}
-
-load();
-
-/* ===== SHOP PAGE SPARKLES CANVAS ===== */
-(function() {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'page-bg-canvas';
-  canvas.id = 'shop-canvas';
-  document.body.appendChild(canvas);
-  const ctx = canvas.getContext('2d');
-  
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
-  
-  const particles = [];
-  
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-  
-  class Sparkle {
-    constructor() {
-      this.reset();
-      this.y = Math.random() * height;
-    }
-    
-    reset() {
-      this.x = Math.random() * width;
-      this.y = height + Math.random() * 20;
-      this.size = Math.random() * 1.5 + 0.5;
-      this.speedY = -(Math.random() * 0.4 + 0.1);
-      this.opacity = Math.random() * 0.3 + 0.1;
-      this.fade = Math.random() * 0.002 + 0.001;
-    }
-    
-    update() {
-      this.y += this.speedY;
-      this.opacity -= this.fade;
-      
-      if (this.y < 0 || this.opacity <= 0) {
-        this.reset();
-      }
-    }
-    
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-      ctx.fill();
-    }
-  }
-  
-  const particleCount = Math.min(50, Math.floor(width / 30));
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Sparkle());
-  }
-  
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-    particles.forEach(p => {
-      p.update();
-      p.draw();
-    });
-    requestAnimationFrame(animate);
-  }
-  animate();
-})();
-
-</script>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+    <ul id="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="shop.html" aria-current="page">Shop</a></li>
+      <li><a href="ai.html">Meck AI</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-contact">Contact <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="site-main" tabindex="-1">
+<header class="inner-header">
+    <h1>Electronics shop</h1>
+    <p>Development boards, sensors and workshop kits. Confirm availability and shipping with us on WhatsApp.</p>
+  </header>
+  <div class="shop-toolbar">
+    <label for="product-search">Search products</label>
+    <input id="product-search" type="search" placeholder="Search boards, sensors or kits">
+    <button class="primary-btn" id="open-cart" type="button">Cart (0)</button>
+  </div>
+  <p id="shop-status" role="status">Loading products…</p>
+  <p id="shop-notice" hidden>Showing reference prices. Confirm current pricing and availability on WhatsApp.</p>
+  <div id="products" class="card-container"></div>
+  <noscript><p>Enable JavaScript to browse the catalog, or <a class="underlined" href="contact.html">contact us</a> for product inquiries.</p></noscript>
+  <dialog class="store-dialog" id="cart-dialog" aria-labelledby="cart-heading">
+    <form method="dialog" class="dialog-actions"><button class="secondary-btn" autofocus>Close</button></form>
+    <h2 id="cart-heading">Your cart</h2>
+    <ul id="cart-items"></ul>
+    <p id="cart-total"></p>
+    <form id="order-form" class="field-grid">
+      <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="35" required></label>
+      <label>Delivery address <textarea name="address" autocomplete="street-address" maxlength="350" required rows="3"></textarea></label>
+      <button class="primary-btn">Continue to WhatsApp ↗</button>
+      <p id="order-status" role="status">Send the prepared message in WhatsApp to request your order.</p>
+    </form>
+  </dialog>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="course.html">Courses</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <small>© 2026 Mecknown</small>
+  </div>
+</footer>
 
 </body>
 </html>

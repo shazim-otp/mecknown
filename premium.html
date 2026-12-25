@@ -1,93 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Premium Courses | Mecknown</title>
-
-<link rel="stylesheet" href="style.css">
-
-<style>
-
-.container{
-  padding:120px 6%;
-  text-align:center;
-}
-
-.coming{
-  max-width:700px;
-  margin:auto;
-}
-
-.coming h1{
-  font-size:42px;
-  margin-bottom:20px;
-}
-
-.coming p{
-  color:#9ca3af;
-  font-size:18px;
-}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Premium Courses | Mecknown</title>
+  <meta name="description" content="Find out about upcoming Mecknown courses in robotics, embedded systems and AI.">
+  <link rel="canonical" href="https://www.mecknown.in/premium">
+  <meta property="og:title" content="Premium Courses | Mecknown">
+  <meta property="og:description" content="Find out about upcoming Mecknown courses in robotics, embedded systems and AI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mecknown.in/premium">
+  <meta property="og:image" content="https://www.mecknown.in/assets/logo.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151716">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
 
 </head>
-
 <body>
-  <nav>
-
-    <h1>Mecknown</h1>
-
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
     <ul id="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ai.html">Meck AI</a></li>
-      <li><a href="course.html" class="active">Course</a></li>
-      <li><a href="shop.html">Shop</a></li>
       <li><a href="services.html">Services</a></li>
+      <li><a href="course.html" aria-current="location">Courses</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ai.html">Meck AI</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-contact">Contact <span aria-hidden="true">↗</span></a></li>
     </ul>
-
   </nav>
-
-<div class="container">
-
-  <div class="coming">
-
-    <h1>🔒 Premium Courses</h1>
-
-    <p>
-      Premium robotics, AI and embedded systems courses
-      are coming soon.
-    </p>
-
+</header>
+<main id="main" class="site-main" tabindex="-1">
+  <header class="inner-header"><h1>Premium courses</h1><p>Our advanced courses in robotics, embedded systems and AI are coming soon.</p></header>
+  <div class="actions"><a class="primary-btn" href="contact.html">Ask about upcoming courses <span aria-hidden="true">↗</span></a><a class="secondary-btn" href="summer.html">Watch free lessons</a></div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="course.html">Courses</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <small>© 2026 Mecknown</small>
   </div>
+</footer>
 
-</div>
-<script>
-
-    const toggle = document.getElementById("menu-toggle");
-    const navLinks = document.getElementById("nav-links");
-
-    if(toggle){
-
-      toggle.addEventListener("click", function(){
-
-        navLinks.classList.toggle("active");
-        toggle.classList.toggle("active");
-
-      });
-
-    }
-
-  </script>
 </body>
 </html>

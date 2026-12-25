@@ -1,163 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MECK Admin Panel</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
-body{background:#0f172a;color:#fff;padding:20px}
-.container{max-width:1000px;margin:auto}
-h1{margin-bottom:20px}
-.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px}
-input,textarea,button{width:100%;padding:10px;margin-top:10px;border:none;border-radius:8px}
-input,textarea{background:#0f172a;color:#fff}
-button{background:#38bdf8;color:#000;font-weight:600;cursor:pointer}
-button:hover{opacity:.8}
-.list{margin-top:20px}
-.item{background:#0f172a;padding:10px;border-radius:8px;margin-bottom:10px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Mecknown</title>
+  <meta name="description" content="Manage the Mecknown catalog and projects.">
+  <link rel="canonical" href="https://www.mecknown.in/dashboard">
+  <meta property="og:title" content="Admin Dashboard | Mecknown">
+  <meta property="og:description" content="Manage the Mecknown catalog and projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mecknown.in/dashboard">
+  <meta property="og:image" content="https://www.mecknown.in/assets/logo.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151716">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
+  <meta name="robots" content="noindex">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="admin.js" defer></script>
 </head>
-
 <body>
-<div class="container">
-<h1>Admin Panel (Supabase)</h1>
-
-<!-- PRODUCT SECTION -->
-<div class="card">
-<h2>Add Product</h2>
-<input type="text" id="pName" placeholder="Product Name">
-<input type="number" id="pPrice" placeholder="Price">
-<input type="text" id="pImg" placeholder="Image URL">
-<textarea id="pDesc" placeholder="Description"></textarea>
-<button onclick="addProduct()">Add Product</button>
-
-<div class="list" id="productList"></div>
-</div>
-
-<!-- PROJECT SECTION -->
-<div class="card">
-<h2>Add Project</h2>
-<input type="text" id="prName" placeholder="Project Title">
-<input type="text" id="prImg" placeholder="Image URL">
-<textarea id="prDesc" placeholder="Description"></textarea>
-<button onclick="addProject()">Add Project</button>
-
-<div class="list" id="projectList"></div>
-</div>
-
-</div>
-
-<script>
-console.log("Admin JS Loaded");
-
-// ✅ YOUR SUPABASE KEYS
-const SUPABASE_URL = "https://jlluaxbraqoyumgkfxyt.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsbHVheGJyYXFveXVtZ2tmeHl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4MDA5OTgsImV4cCI6MjA5MTM3Njk5OH0.z2i1oL-VVNyBu3SSY5nr2lJ5Zh7GE3hIOzMHHSTAxUw";
-
-// ✅ FIXED NAME (no conflict)
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-// LOAD DATA
-async function loadData(){
-  const { data: products } = await supabaseClient.from('products').select('*');
-  const { data: projects } = await supabaseClient.from('projects').select('*');
-
-  renderProducts(products || []);
-  renderProjects(projects || []);
-}
-
-// ADD PRODUCT
-async function addProduct(){
-  const name = document.getElementById('pName').value;
-  const price = document.getElementById('pPrice').value;
-  const img = document.getElementById('pImg').value;
-  const description = document.getElementById('pDesc').value;
-
-  if(!name || !price) return alert("Fill required fields");
-
-  const { error } = await supabaseClient.from('products').insert([
-    { name, price, img, description }
-  ]);
-
-  if(error){
-    alert(error.message);
-    console.error(error);
-    return;
-  }
-
-  alert("Product added ✅");
-
-  // clear inputs
-  document.getElementById('pName').value = "";
-  document.getElementById('pPrice').value = "";
-  document.getElementById('pImg').value = "";
-  document.getElementById('pDesc').value = "";
-
-  loadData();
-}
-
-// ADD PROJECT
-async function addProject(){
-  const name = document.getElementById('prName').value;
-  const img = document.getElementById('prImg').value;
-  const description = document.getElementById('prDesc').value;
-
-  if(!name) return alert("Fill required fields");
-
-  const { error } = await supabaseClient.from('projects').insert([
-    { name, img, description }
-  ]);
-
-  if(error){
-    alert(error.message);
-    console.error(error);
-    return;
-  }
-
-  alert("Project added ✅");
-
-  // clear inputs
-  document.getElementById('prName').value = "";
-  document.getElementById('prImg').value = "";
-  document.getElementById('prDesc').value = "";
-
-  loadData();
-}
-
-// RENDER PRODUCTS
-function renderProducts(products){
-  const list = document.getElementById('productList');
-  list.innerHTML = '';
-
-  products.forEach(p=>{
-    list.innerHTML += `
-      <div class="item">
-        <b>${p.name}</b> - ₹${p.price}
-      </div>
-    `;
-  });
-}
-
-// RENDER PROJECTS
-function renderProjects(projects){
-  const list = document.getElementById('projectList');
-  list.innerHTML = '';
-
-  projects.forEach(p=>{
-    list.innerHTML += `
-      <div class="item">
-        <b>${p.name}</b>
-      </div>
-    `;
-  });
-}
-
-loadData();
-</script>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+    <ul id="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ai.html">Meck AI</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-contact">Contact <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="site-main" tabindex="-1">
+<header class="inner-header"><h1>Mecknown admin</h1></header>
+  <p id="admin-status" role="status">Checking access…</p>
+  <form id="admin-login" class="field-grid card admin-login" hidden>
+    <label>Email <input type="email" name="email" autocomplete="username" required></label>
+    <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="primary-btn">Sign in</button>
+  </form>
+  <button id="admin-logout" type="button" class="secondary-btn" hidden>Sign out</button>
+  <div id="admin-content" class="contact-grid" hidden>
+    <section class="card">
+      <h2>Products</h2>
+      <form class="field-grid" data-table="products">
+        <h3 id="product-form-heading">Add a product</h3>
+        <label>Name <input name="name" maxlength="150" required></label>
+        <label>Price in INR <input name="price" type="number" min="0" step=".01" required></label>
+        <label>Image URL or site image path <input name="img" maxlength="2048" placeholder="https://… or /assets/…"></label>
+        <label>Description <textarea name="description" maxlength="3000"></textarea></label>
+        <div class="form-actions">
+          <button id="product-save" class="primary-btn">Add product</button>
+          <button id="product-cancel" class="secondary-btn" type="button" hidden>Cancel edit</button>
+        </div>
+        <p id="product-status" role="status"></p>
+      </form>
+      <ul id="products-list" class="admin-list"></ul>
+    </section>
+    <section class="card">
+      <h2>Projects</h2>
+      <form class="field-grid" data-table="projects">
+        <label>Name <input name="name" maxlength="150" required></label>
+        <label>Image URL <input name="img" type="url" maxlength="2048"></label>
+        <label>Description <textarea name="description" maxlength="3000"></textarea></label>
+        <button class="primary-btn">Add project</button>
+      </form>
+      <ul id="projects-list" class="admin-list"></ul>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="course.html">Courses</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <small>© 2026 Mecknown</small>
+  </div>
+</footer>
 
 </body>
 </html>

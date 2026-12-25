@@ -1,535 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <title>Mecknown | Robotics, AI &amp; Smart Technology</title>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mecknown builds advanced robotics, AI systems, and smart applications for real-world impact.">
-  <meta name="keywords" content="Mecknown, Mecknown AI, Mecknown robotics, robotics, AI, embedded systems">
-  <meta name="author" content="Mecknown">
-  <meta name="robots" content="index, follow">
-  <meta name="googlebot" content="index, follow">
-  <link rel="canonical" href="https://mecknown.in/">
-
-  <meta property="og:title" content="Mecknown">
-  <meta property="og:description" content="Engineering Intelligent Futures with Robotics &amp; AI">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mecknown | Robotics, AI &amp; Embedded Systems</title>
+  <meta name="description" content="Work with Mecknown on robotics, embedded systems and AI. Explore our projects, hands-on courses and electronics shop.">
+  <link rel="canonical" href="https://www.mecknown.in/">
+  <meta property="og:title" content="Mecknown | Robotics, AI &amp; Embedded Systems">
+  <meta property="og:description" content="Work with Mecknown on robotics, embedded systems and AI. Explore our projects, hands-on courses and electronics shop.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mecknown.in/">
-  <meta property="og:image" content="https://mecknown.in/assets/logo.png">
-
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Mecknown","url":"https://mecknown.in","logo":"https://mecknown.in/assets/logo.png"}</script>
-
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:url" content="https://www.mecknown.in/">
+  <meta property="og:image" content="https://www.mecknown.in/assets/arduinoq.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151716">
   <link rel="icon" href="favicon.ico">
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js" defer></script>
-<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}.fade-in{opacity:1!important;transform:none!important}}</style><noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
+  <script src="guides.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Mecknown","url":"https://www.mecknown.in/","logo":"https://www.mecknown.in/assets/logo.png"}</script>
 </head>
-
 <body>
-
-<!-- NAVBAR -->
-<nav>
-  <div class="nav-brand">
-    <img src="assets/logo-nav.png" alt="Mecknown" class="nav-logo">
-    <h1>Mecknown</h1>
-  </div>
-  <div class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </div>
-  <ul id="nav-links">
-    <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="course.html">Courses</a></li>
-    <li><a href="shop.html">Shop</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="section hero">
-  <canvas id="hero-canvas"></canvas>
-
-  <div class="hero-layout">
-    <div class="hero-content fade-in">
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        Building the future of robotics
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+    <ul id="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ai.html">Meck AI</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-contact">Contact <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="home-main" tabindex="-1">
+  <section class="hero" aria-labelledby="home-heading">
+    <div class="shell hero-layout">
+      <div class="hero-copy">
+        <h1 id="home-heading">Robotics.<br>Embedded systems.<br><span>Applied AI.</span></h1>
+        <p>Mecknown designs robotics and connected devices, writes the software that runs them, and teaches you how to build your own.</p>
+        <div class="actions">
+          <a class="primary-btn" href="contact.html">Discuss a project <span aria-hidden="true">↗</span></a>
+          <a class="secondary-btn" href="#projects">See our work <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
+      <figure class="hero-product">
+        <img src="assets/arduinoq.webp" alt="Arduino UNO Q development board" width="1000" height="849" fetchpriority="high">
+        <figcaption><a href="shop.html?search=Arduino%20UNO%20Q">Arduino UNO Q <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </div>
+  </section>
 
-      <h2>Engineering<br><em>Intelligent</em><br>Futures</h2>
+  <div class="shell">
+    <nav class="quick-links" aria-label="Explore Mecknown">
+      <a href="services.html"><span><strong>Engineering services</strong><small>Design, firmware and software</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="course.html"><span><strong>Courses &amp; workshops</strong><small>Recorded lessons and live classes</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="shop.html"><span><strong>Electronics shop</strong><small>Boards, sensors and kits</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 
-      <p>Advanced robotics, AI-powered systems, and smart solutions designed for real-world impact — built with precision and purpose.</p>
+  <section id="projects" class="shell page-section" aria-labelledby="project-heading">
+    <div class="section-heading"><h2 id="project-heading">Selected projects</h2></div>
+    <div class="project-grid">
+      <article class="project-panel">
+        <p class="category">Agricultural monitoring</p>
+        <div><h3>AGRI-CORE</h3><p>Wireless sensors send field-level microclimate readings to an edge server.</p></div>
+      </article>
+      <article class="project-panel">
+        <p class="category">Connected systems</p>
+        <div><h3>IoT 26</h3><p>Monitoring and automation across five applications on a local network.</p></div>
+      </article>
+    </div>
+  </section>
 
-      <div class="hero-buttons">
-        <a href="contact.html" class="primary-btn">Start a Project</a>
-        <a href="services.html" class="secondary-btn">Our Services →</a>
+  <section class="resource-section" aria-labelledby="guide-heading">
+    <div class="shell page-section editorial-layout">
+      <header class="section-heading"><h2 id="guide-heading">Guides &amp;<br class="desktop-break"> resources</h2></header>
+      <div>
+        <div id="homeProjects" class="guide-list"></div>
+        <p id="guides-status" role="status">Loading guides…</p>
+        <noscript><a class="underlined" href="data/projects.json">Read the guide source</a></noscript>
       </div>
     </div>
-
-    <div class="hero-visual fade-in">
-      <div class="earth-container" id="earth-container"></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY US -->
-<section class="section">
-  <div class="section-intro fade-in">
-    <div class="section-intro-text">
-      <span class="section-label">Why Mecknown</span>
-      <h2>Built different,<br>on purpose</h2>
-      <p>We combine engineering depth with creative thinking to deliver solutions that work in the real world.</p>
-    </div>
-  </div>
-
-  <div class="card-container">
-    <div class="card fade-in">
-      <div class="card-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
-      </div>
-      <h3>Precision Engineering</h3>
-      <p>Structured workflows built to scale. Every system we design is tested and built to last.</p>
-    </div>
-    <div class="card fade-in">
-      <div class="card-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
-      </div>
-      <h3>Frontier Technology</h3>
-      <p>From edge computing to embedded systems — hardware meets intelligent software.</p>
-    </div>
-    <div class="card fade-in">
-      <div class="card-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      </div>
-      <h3>Lab Mindset</h3>
-      <p>We experiment relentlessly. Every iteration brings us closer to solutions that move the needle.</p>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<section class="section" style="padding-top: 10px; padding-bottom: 20px;">
-  <div class="stats-row">
-    <div class="stat-block fade-in">
-      <div class="stat-number"><span class="counter" data-target="100">100</span>+</div>
-      <div class="stat-label">Projects delivered</div>
-    </div>
-    <div class="stat-block fade-in">
-      <div class="stat-number"><span class="counter" data-target="5">5</span>+</div>
-      <div class="stat-label">Core disciplines</div>
-    </div>
-    <div class="stat-block fade-in">
-      <div class="stat-number"><span class="counter" data-target="100">100</span>%</div>
-      <div class="stat-label">Commitment</div>
-    </div>
-  </div>
-</section>
-
-<section class="section"><div class="section-intro"><div class="section-intro-text"><span class="section-label">Engineering portfolio</span><h2>Featured projects</h2></div></div><div class="card-container"><article class="card"><h3>AGRI-CORE</h3><p>Wireless agricultural microclimate monitoring with embedded sensors and an edge server.</p></article><article class="card"><h3>IoT 26</h3><p>Local-network monitoring and automation across five connected application domains.</p></article></div></section>
-<!-- GUIDES / PROJECTS -->
-<section class="section">
-  <div class="section-intro fade-in">
-    <div class="section-intro-text">
-      <span class="section-label">Knowledge</span>
-      <h2>Guides &amp; resources</h2>
-      <p>Practical guides for builders and engineers working with robotics and automation.</p>
-    </div>
-  </div>
-  <div class="card-container" id="homeProjects"></div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <span>© 2026 Mecknown. All rights reserved.</span>
-  <div class="footer-links">
-    <a href="about.html">About</a>
-    <a href="services.html">Services</a>
-    <a href="contact.html">Contact</a>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="nav-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Mecknown</span></a>
+    <ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="course.html">Courses</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <small>© 2026 Mecknown</small>
   </div>
 </footer>
-
-<!-- MODAL -->
-<div id="projectModal" class="project-modal">
-  <div class="project-modal-content">
-    <span class="project-modal-close" id="closeModal">&times;</span>
-    <div id="modalBody" class="modal-body"></div>
-  </div>
-</div>
-
-<!-- DOT BACKGROUND -->
-<div id="dot-bg"></div>
-
-<script>
-/* ===== MOBILE MENU ===== */
-const toggle = document.getElementById('menu-toggle');
-const navLinks = document.getElementById('nav-links');
-
-if (toggle) {
-  toggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    toggle.classList.toggle('active');
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
-      navLinks.classList.remove('active');
-      toggle.classList.remove('active');
-    }
-  });
-}
-
-/* ===== SCROLL OBSERVER ===== */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('show');
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-/* ===== COUNTERS ===== */
-function runCounters() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll('.counter').forEach(counter => {
-    const target = +counter.dataset.target;
-    let current = 0;
-    const duration = 1200;
-    const step = target / (duration / 16);
-
-    const tick = () => {
-      current = Math.min(current + step, target);
-      counter.textContent = Math.floor(current);
-      if (current < target) requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
-  });
-}
-
-const statsObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) { runCounters(); statsObserver.disconnect(); }
-  });
-}, { threshold: 0.3 });
-
-const firstStat = document.querySelector('.stat-block');
-if (firstStat) statsObserver.observe(firstStat);
-
-/* ===== CARD RADIAL HIGHLIGHT ===== */
-document.querySelectorAll('.card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
-    card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
-  });
-});
-
-/* ===== PROJECTS ===== */
-const homeContainer = document.getElementById('homeProjects');
-let projectsData = [];
-
-if (homeContainer) {
-  function renderProjects(data) {
-    if (!data || data.length === 0) {
-      homeContainer.innerHTML = '<p style="padding:40px;color:var(--text-3)">No guides yet.</p>';
-      return;
-    }
-
-    homeContainer.innerHTML = data.map((proj, i) => `
-      <div class="card fade-in">
-        ${proj.img ? `<div class="card-img-wrap"><img src="${proj.img}" alt="${proj.name}"></div>` : ''}
-        <div class="card-body">
-          <h3>${proj.name}</h3>
-          <p>${proj.desc}</p>
-        </div>
-        <div class="card-footer">
-          ${proj.markdown ? `<button class="primary-btn view-details-btn" data-index="${i}">View Guide →</button>` : ''}
-          ${proj.link ? `<a href="${proj.link}" target="_blank" class="card-ext-link">Official site ↗</a>` : ''}
-        </div>
-      </div>
-    `).join('');
-
-    document.querySelectorAll('#homeProjects .fade-in').forEach(el => observer.observe(el));
-    document.querySelectorAll('#homeProjects .card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
-        card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
-      });
-    });
-  }
-
-  async function loadProjects() {
-    try {
-      const res = await fetch('data/projects.json');
-      if (!res.ok) throw new Error();
-      projectsData = await res.json();
-      renderProjects(projectsData);
-    } catch {
-      projectsData = [
-        { name: 'Ollama Command Cheat Sheet', desc: 'A complete reference guide for running LLMs locally on macOS, Ubuntu, and Windows.', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80', link: 'https://ollama.com', markdown: '# Ollama Cheat Sheet\n\nInstall and run local LLMs with Ollama.' },
-        { name: 'AI Voice Assistant', desc: 'An intelligent voice-controlled assistant running on embedded hardware.', img: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80', markdown: '# AI Voice Assistant\n\nOffline-first smart home assistant.' },
-        { name: 'Smart Kitchen Safety', desc: 'An IoT safety system detecting gas leaks, smoke, and temperature anomalies.', img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80', markdown: '# Smart Kitchen Safety\n\nReal-time sensor network with auto-shutoff.' }
-      ];
-      renderProjects(projectsData);
-    }
-  }
-
-  homeContainer.addEventListener('click', e => {
-    if (e.target.classList.contains('view-details-btn')) {
-      openModal(projectsData[+e.target.dataset.index]);
-    }
-  });
-
-  loadProjects();
-}
-
-function openModal(project) {
-  const modal = document.getElementById('projectModal');
-  const body = document.getElementById('modalBody');
-  if (modal && body) {
-    body.innerHTML = typeof marked !== 'undefined' ? marked.parse(project.markdown || '') : project.markdown || '';
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-}
-
-function closeModal() {
-  const modal = document.getElementById('projectModal');
-  if (modal) { modal.classList.remove('active'); document.body.style.overflow = ''; }
-}
-
-window.addEventListener('click', e => {
-  const modal = document.getElementById('projectModal');
-  if (modal && (e.target.id === 'closeModal' || e.target === modal)) closeModal();
-});
-
-window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-/* ===== DOT BG ===== */
-(function() {
-  const container = document.getElementById('dot-bg');
-  const dots = [];
-  const COUNT = 120;
-
-  for (let i = 0; i < COUNT; i++) {
-    const dot = document.createElement('div');
-    dot.classList.add('dot');
-    const x = Math.random() * window.innerWidth;
-    const y = Math.random() * window.innerHeight;
-    dot.dataset.x = x;
-    dot.dataset.y = y;
-    dot.style.left = x + 'px';
-    dot.style.top  = y + 'px';
-    container.appendChild(dot);
-    dots.push(dot);
-  }
-
-  window.addEventListener('mousemove', e => {
-    const mx = e.clientX, my = e.clientY;
-    dots.forEach(dot => {
-      const x = +dot.dataset.x, y = +dot.dataset.y;
-      const dx = mx - x, dy = my - y;
-      const dist = Math.sqrt(dx*dx + dy*dy);
-      const max = 130;
-      if (dist < max) {
-        const f = (max - dist) / max;
-        dot.style.transform = `translate(${-dx*f*0.1}px,${-dy*f*0.1}px) scale(${1 + f*0.8})`;
-        dot.style.opacity = 0.8;
-      } else {
-        dot.style.transform = '';
-        dot.style.opacity = 0.12;
-      }
-    });
-  });
-})();
-</script>
-
-<!-- STARFIELD -->
-<script>
-(function() {
-  const canvas = document.getElementById('hero-canvas');
-  if (!canvas) return;
-
-  const scene = new THREE.Scene();
-  const parent = canvas.parentElement;
-  let W = canvas.width = parent.offsetWidth;
-  let H = canvas.height = parent.offsetHeight;
-
-  const camera = new THREE.PerspectiveCamera(45, W/H, 0.1, 2000);
-  camera.position.z = 300;
-
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setSize(W, H);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-
-  const count = 1000;
-  const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(count * 3);
-  const col = new Float32Array(count * 3);
-
-  for (let i = 0; i < count; i++) {
-    pos[i*3]   = (Math.random() - 0.5) * 1400;
-    pos[i*3+1] = (Math.random() - 0.5) * 1400;
-    pos[i*3+2] = (Math.random() - 0.5) * 1400;
-    const t = Math.random();
-    col[i*3] = t > 0.7 ? 0.6 : 0.95;
-    col[i*3+1] = t > 0.7 ? 0.85 : 0.95;
-    col[i*3+2] = 1.0;
-  }
-
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-
-  const mat = new THREE.PointsMaterial({ size: 1.2, vertexColors: true, transparent: true, opacity: 0.5 });
-  const stars = new THREE.Points(geo, mat);
-  scene.add(stars);
-
-  function tick() {
-    requestAnimationFrame(tick);
-    stars.rotation.y += 0.00015;
-    renderer.render(scene, camera);
-  }
-  tick();
-
-  window.addEventListener('resize', () => {
-    W = parent.offsetWidth; H = parent.offsetHeight;
-    if (W > 0 && H > 0) {
-      camera.aspect = W/H; camera.updateProjectionMatrix();
-      renderer.setSize(W, H);
-    }
-  });
-})();
-</script>
-
-<!-- 3D EARTH -->
-<script>
-(function() {
-  const container = document.getElementById('earth-container');
-  if (!container) return;
-
-  const scene = new THREE.Scene();
-  const W = container.clientWidth || 360;
-  const H = container.clientHeight || 360;
-
-  const camera = new THREE.PerspectiveCamera(45, W/H, 0.1, 1000);
-  camera.position.z = 4.2;
-
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-  renderer.setSize(W, H);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  if (THREE.ACESFilmicToneMapping) {
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
-  }
-  container.appendChild(renderer.domElement);
-
-  const earthGroup = new THREE.Group();
-  earthGroup.rotation.z = (23.44 * Math.PI) / 180;
-  scene.add(earthGroup);
-
-  /* Fallback canvas texture */
-  function fallbackTex() {
-    const c = document.createElement('canvas');
-    c.width = 1024; c.height = 512;
-    const ctx = c.getContext('2d');
-    const g = ctx.createLinearGradient(0, 0, 0, 512);
-    g.addColorStop(0, '#041329');
-    g.addColorStop(0.5, '#0a2b52');
-    g.addColorStop(1, '#041329');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 1024, 512);
-    ctx.strokeStyle = 'rgba(0,220,255,0.1)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < 1024; x += 64) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,512); ctx.stroke(); }
-    for (let y = 0; y < 512; y += 32) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1024,y); ctx.stroke(); }
-    ctx.fillStyle = '#0e4a6e';
-    for (let i = 0; i < 160; i++) {
-      const cx = Math.random()*1024, cy = Math.random()*512, r = 12 + Math.random()*45;
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
-    }
-    return new THREE.CanvasTexture(c);
-  }
-
-  const earthMat = new THREE.MeshStandardMaterial({ map: fallbackTex(), roughness: 0.65, metalness: 0.1 });
-  const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(1.4, 64, 64), earthMat);
-  earthGroup.add(earthMesh);
-
-  const loader = new THREE.TextureLoader();
-  loader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg', t => { earthMat.map = t; earthMat.needsUpdate = true; });
-  loader.load('https://unpkg.com/three-globe/example/img/earth-topology.png', t => { earthMat.bumpMap = t; earthMat.bumpScale = 0.03; earthMat.needsUpdate = true; });
-
-  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending });
-  const cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(1.42, 64, 64), cloudMat);
-  earthGroup.add(cloudMesh);
-  loader.load('https://unpkg.com/three-globe/example/img/earth-clouds.png', t => { cloudMat.map = t; cloudMat.opacity = 0.4; cloudMat.needsUpdate = true; });
-
-  /* Atmosphere */
-  const atmMat = new THREE.ShaderMaterial({
-    vertexShader: `varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `varying vec3 vN; void main(){ float i=pow(0.65-dot(vN,vec3(0,0,1)),2.2); gl_FragColor=vec4(0.0,0.75,1.0,1.0)*i; }`,
-    blending: THREE.AdditiveBlending,
-    side: THREE.BackSide,
-    transparent: true
-  });
-  earthGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.48, 64, 64), atmMat));
-
-  /* Lights */
-  const sun = new THREE.DirectionalLight(0xffffff, 1.4);
-  sun.position.set(5, 3, 4);
-  scene.add(sun);
-  scene.add(new THREE.AmbientLight(0x112244, 0.7));
-  const rim = new THREE.DirectionalLight(0x00c8ff, 0.4);
-  rim.position.set(-5, -3, -2);
-  scene.add(rim);
-
-  /* Drag */
-  let dragging = false;
-  let prev = { x: 0, y: 0 };
-  let vel = { x: 0, y: 0.003 };
-
-  const start = e => { dragging = true; prev = { x: e.touches?.[0].clientX??e.clientX, y: e.touches?.[0].clientY??e.clientY }; };
-  const move = e => {
-    if (!dragging) return;
-    const cx = e.touches?.[0].clientX??e.clientX, cy = e.touches?.[0].clientY??e.clientY;
-    vel.y = (cx - prev.x) * 0.005;
-    vel.x = (cy - prev.y) * 0.005;
-    earthMesh.rotation.y += vel.y;
-    cloudMesh.rotation.y += vel.y * 1.1;
-    earthMesh.rotation.x += vel.x;
-    prev = { x: cx, y: cy };
-  };
-  const end = () => { dragging = false; };
-
-  container.addEventListener('mousedown', start);
-  window.addEventListener('mousemove', move);
-  window.addEventListener('mouseup', end);
-  container.addEventListener('touchstart', start, { passive: true });
-  window.addEventListener('touchmove', move, { passive: true });
-  window.addEventListener('touchend', end);
-
-  function tick() {
-    requestAnimationFrame(tick);
-    if (!dragging) {
-      vel.y += (0.0025 - vel.y) * 0.05;
-      vel.x += (0 - vel.x) * 0.05;
-      earthMesh.rotation.y += vel.y;
-      cloudMesh.rotation.y += vel.y * 1.18;
-      earthMesh.rotation.x += vel.x;
-    }
-    renderer.render(scene, camera);
-  }
-  tick();
-
-  window.addEventListener('resize', () => {
-    const w = container.clientWidth, h = container.clientHeight;
-    if (w > 0 && h > 0) { camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w, h); }
-  });
-})();
-</script>
-
+<dialog id="projectModal" aria-labelledby="guide-title">
+  <form method="dialog" class="dialog-actions"><button class="secondary-btn" aria-label="Close guide" autofocus>Close <span aria-hidden="true">×</span></button></form>
+  <h2 id="guide-title"></h2>
+  <div id="modalBody" class="guide-content"></div>
+</dialog>
 </body>
 </html>

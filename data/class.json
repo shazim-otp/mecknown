@@ -1,9 +1,5 @@
-
 {
-  " NO live classes": {
-    "id": "",
-    "time": "2026-05-22T20:00:00"
-  },
+  "live": null,
   "classes": [
     {
       "title": "Robotics Day 1",
@@ -74,32 +70,32 @@
       "video": "JVBqNstWmjE"
     },
     {
-    "title": "AI Day -1",
-    "video": "0IUO4DZJ8MA"
-    },
-   {
-    "title": "AI Day -2",
-    "video": "EDwGyjTsWuY"
-    },
-   {
-    "title": "AI Day -3",
-    "video": "LdqPL1eIajo"
+      "title": "AI Day -1",
+      "video": "0IUO4DZJ8MA"
     },
     {
-    "title": "AI Day -4",
-    "video": "sbtslKROQQY"
+      "title": "AI Day -2",
+      "video": "EDwGyjTsWuY"
     },
     {
-    "title": "AI Day -5",
-    "video": "PnC1u6FD_RY"
+      "title": "AI Day -3",
+      "video": "LdqPL1eIajo"
     },
     {
-    "title": "AI Day -6",
-    "video": "UPSdMiqAO1Y"
+      "title": "AI Day -4",
+      "video": "sbtslKROQQY"
     },
     {
-    "title": "AI Day -7",
-    "video": "m0ssZXCrzcw"
+      "title": "AI Day -5",
+      "video": "PnC1u6FD_RY"
+    },
+    {
+      "title": "AI Day -6",
+      "video": "UPSdMiqAO1Y"
+    },
+    {
+      "title": "AI Day -7",
+      "video": "m0ssZXCrzcw"
     }
   ]
 }

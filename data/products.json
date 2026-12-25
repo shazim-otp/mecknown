@@ -17,7 +17,7 @@
     "img": "https://res.cloudinary.com/do8z7aoj4/image/upload/q_auto/f_auto/v1775062471/kit_square_ku6wnb.jpg",
     "desc": "This Summer Workshop Special Kit is carefully curated for beginners and enthusiasts to explore electronics, robotics, and IoT. It includes all essential components required to build and experiment with real-world projects.\n\nKit Includes:\n- 1 × ESP8266 Wi-Fi Module\n- 1 × Arduino Uno\n- 2 × Data Cables\n- 1 × Breadboard\n- 25 × Male-to-Male Jumper Wires\n- 20 × Male-to-Female Jumper Wires\n- 5 × Female-to-Female Jumper Wires\n- 10 × LEDs\n- 5 × 220Ω Resistors\n- 5 × 10KΩ Resistors\n- 3 × Push Buttons\n- 2 × IR Sensors\n- 1 × Ultrasonic Sensor\n- 1 × Single Channel Relay Module\n- 1 × Robot Chassis\n- 1 × L298N Motor Driver\n- 2 × Rechargeable Batteries\n- 1 × Battery Holder\n- 1 × Charger\n\nNote: Image is for illustration purposes only. Actual product may vary slightly."
   },
- {
+  {
     "name": "IR Sensor Obstacle Avoidance Infrared Reflection Photoelectric Sensor Module Infrared Sensor ",
     "price": 30,
     "img": "https://res.cloudinary.com/do8z7aoj4/image/upload/v1774548114/rpdoilmf1yun94grke4g.jpg",
@@ -34,5 +34,197 @@
     "price": 60,
     "img": "",
     "desc": "Battery"
+  },
+  {
+    "name": "ESP32 30-Pin USB-C Development Board",
+    "price": 475.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/30_Pin_TypeC_ESP32_Devboard.jpg?v=1765782672&width=480",
+    "desc": "ESP32 board with Wi-Fi, Bluetooth and a CP2102 USB-to-serial interface."
+  },
+  {
+    "name": "400-Point Solderless Breadboard",
+    "price": 49.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/400_points_bread_board.png?v=1766061799&width=480",
+    "desc": "Compact 400-tie-point board for building temporary circuits."
+  },
+  {
+    "name": "Male-to-Male Jumper Wires (40 Pack)",
+    "price": 62.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/Jumper_MM_40_Pin.png?v=1630749787&width=480",
+    "desc": "Forty detachable 21 cm jumper leads for breadboard connections."
+  },
+  {
+    "name": "SG90 9 g Micro Servo",
+    "price": 99.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/SG90I.jpg?v=1765965735&width=480",
+    "desc": "Lightweight PWM-controlled servo for small moving mechanisms."
+  },
+  {
+    "name": "DHT22 Temperature and Humidity Module",
+    "price": 119.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/DHT22_module.png?v=1765015424&width=480",
+    "desc": "Digital sensor module for measuring ambient temperature and humidity."
+  },
+  {
+    "name": "MPU-6050 6-Axis Motion Module",
+    "price": 149.0,
+    "img": "/assets/products/mpu-6050.webp",
+    "desc": "Three-axis accelerometer and three-axis gyroscope on an I2C module."
+  },
+  {
+    "name": "0.96-Inch 128x64 Blue OLED Module",
+    "price": 313.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/oled_6PIN_FRONT.webp?v=1752663222&width=480",
+    "desc": "Compact blue monochrome OLED for showing sensor readings and project status."
+  },
+  {
+    "name": "100 RPM L-Shaped DC Gear Motor",
+    "price": 59.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/BO_MOTOR_1_ff43b07a-7486-4f1e-a090-16e5c2e51b3c.png?v=1736947150&width=480",
+    "desc": "Single-shaft BO gear motor for small robot drivetrains. Rated 3–6 V DC."
+  },
+  {
+    "name": "Green Robot Wheel for BO1 and BO2 Motors",
+    "price": 16.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/BO1_BO2_Wheel_N063.jpg?v=1764591631&width=480",
+    "desc": "Green robot wheel with a hub for compatible BO1 and BO2 motor shafts. Sold individually."
+  },
+  {
+    "name": "Mini Ball Caster Wheel",
+    "price": 49.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/MINI3PICarN20CasterRobotBallWheel_SmallRoboticsWheel.jpg?v=1773904683&width=480",
+    "desc": "Free-rolling ball caster for supporting small wheeled robots and line followers."
+  },
+  {
+    "name": "DRV8833 Dual DC Motor Driver Module",
+    "price": 65.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/DRV8833_FrontView.jpg?v=1783428039&width=480",
+    "desc": "Dual H-bridge board for controlling two small brushed DC motors independently."
+  },
+  {
+    "name": "BFD-1000 5-Channel Line Tracking Sensor",
+    "price": 189.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/bfd-1000-five-channel-infrared-tracking-module-tracing-sensor-1.jpg?v=1779854899&width=480",
+    "desc": "Five infrared channels for detecting a line beneath a moving robot."
+  },
+  {
+    "name": "Momentary Push Button Module",
+    "price": 35.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/MICROSWITCHMODULE.jpg?v=1770293210&width=480",
+    "desc": "Three-pin momentary push button board for simple control inputs and contact sensing."
+  },
+  {
+    "name": "4-AA Battery Holder with Cover",
+    "price": 49.0,
+    "img": "/assets/products/aa-battery-holder.webp",
+    "desc": "Enclosed four-cell AA battery holder with a slide switch and wire leads."
+  },
+  {
+    "name": "Passive Buzzer Module",
+    "price": 49.0,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/PASSIVEBUZZERMODULE.webp?v=1766224519&width=480",
+    "desc": "Microcontroller-driven buzzer module for tones and audible status signals."
+  },
+  {
+    "name": "ESP32-S3 N16R8 USB-C Development Board",
+    "price": 525,
+    "img": "https://ebhoot.com/cdn/shop/files/esp32s3-microusb.png?v=1780917688&width=480",
+    "desc": "ESP32-S3 board with 16 MB flash and 8 MB PSRAM for compatible XiaoZhi AI builds."
+  },
+  {
+    "name": "INMP441 I2S MEMS Microphone Module",
+    "price": 199,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/INMP441-MEMS-High-Precision-Omnidirectional-Microphone-Module-I2S.webp?v=1773138938&width=480",
+    "desc": "Digital microphone module for voice input in XiaoZhi AI and ESP32 audio projects."
+  },
+  {
+    "name": "MAX98357 I2S Class-D Amplifier Module",
+    "price": 179,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/max_98357.jpg?v=1752662237&width=480",
+    "desc": "I2S amplifier module for speaker output in XiaoZhi AI and other embedded audio projects."
+  },
+  {
+    "name": "0.96-Inch 4-Pin I2C Blue OLED",
+    "price": 179,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/OLEDDisplay128x64TomsonElectronics-2.jpg?v=1614839371&width=480",
+    "desc": "128×64 I2C OLED for compatible XiaoZhi AI and Arduino status displays."
+  },
+  {
+    "name": "Arduino Nano Compatible USB-C Board (Soldered Headers)",
+    "price": 249,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/Arduino_Nano_CH340_Clone_Type-C_Pre-Soldered_Pins.jpg?v=1784367399&width=480",
+    "desc": "ATmega328P and CH340 board for Arduino obstacle-avoiding cars and line followers."
+  },
+  {
+    "name": "HC-SR04 Ultrasonic Sensor Mount",
+    "price": 14,
+    "img": "https://ebhoot.com/cdn/shop/files/ultrasonic_sensor.png?v=1779695439&width=480",
+    "desc": "Mounting bracket for an HC-SR04 distance sensor on an obstacle-avoiding car. Sensor sold separately."
+  },
+  {
+    "name": "L298N Dual Motor Driver Module",
+    "price": 149,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/L298_Motor_Driver_for_Arduino.jpg?v=1736423253&width=480",
+    "desc": "Dual H-bridge board for controlling the two drive motors on an Arduino robot car."
+  },
+  {
+    "name": "2WD Robot Car Chassis Kit",
+    "price": 339,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/3-wheel-robot-smart-car-chassis-kit.jpg?v=1608542016&width=480",
+    "desc": "Two-wheel chassis kit for Arduino obstacle-avoiding cars and line followers. Controller and sensors are separate."
+  },
+  {
+    "name": "TCRT5000 Single-Channel Line Tracking Module",
+    "price": 44,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/TCRT_TOMSONELECTRONICS.jpg?v=1747467935&width=480",
+    "desc": "Single-channel reflective infrared module for an Arduino line follower."
+  },
+  {
+    "name": "Male-to-Female Jumper Wires (40 Pack)",
+    "price": 69,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/Jumper_MF_40_Pin.jpg?v=1630751454&width=480",
+    "desc": "Detachable jumper leads for connecting headers to a breadboard or controller."
+  },
+  {
+    "name": "MB-102 830-Point Solderless Breadboard",
+    "price": 89,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/MB-102_2.png?v=1765620594&width=480",
+    "desc": "Full-size solderless work area for XiaoZhi AI, Arduino and sensor projects."
+  },
+  {
+    "name": "LM2596 Adjustable DC Buck Converter",
+    "price": 69,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/2596.png?v=1747748382&width=480",
+    "desc": "Adjustable step-down regulator for powering low-voltage robotics circuits."
+  },
+  {
+    "name": "MG90S Metal Gear Micro Servo",
+    "price": 149,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/products/mg90s-micro-servo-motor.jpg?v=1597168670&width=480",
+    "desc": "Micro servo with metal gears for sensor mounts and small mechanisms."
+  },
+  {
+    "name": "USB-A to USB-C Data Cable",
+    "price": 70,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/TYPECCABLEFRONTECH.jpg?v=1770797999&width=480",
+    "desc": "USB data cable for programming and powering compatible USB-C development boards."
+  },
+  {
+    "name": "KCD-1 SPST Rocker Switch",
+    "price": 10,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/SWITCHKCD-1-RS-12NO.533.jpg?v=1771835476&width=480",
+    "desc": "Compact on/off rocker switch for project enclosures and robot power controls."
+  },
+  {
+    "name": "6×6×8 mm Tactile Push Button",
+    "price": 5,
+    "img": "https://www.tomsonelectronics.com/cdn/shop/files/6x6x8mmMicroswitch.jpg?v=1784200361&width=480",
+    "desc": "Four-pin momentary button for reset and control inputs on breadboards."
+  },
+  {
+    "name": "4 Ohm 3 W Mini Speaker (40 mm)",
+    "price": 79,
+    "img": "https://roboman.in/wp-content/uploads/2022/09/16.webp",
+    "desc": "Compact 4-ohm speaker for the MAX98357 amplifier in XiaoZhi AI voice projects. Ask about availability."
   }
 ]

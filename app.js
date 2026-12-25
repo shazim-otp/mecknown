@@ -1,38 +1,30 @@
-(function(){
-  const loader = document.getElementById('loader');
-  const toggle = document.getElementById('menu-toggle');
-  const navLinks = document.getElementById('nav-links');
+const menuButton = document.getElementById('menu-toggle');
+const menuLinks = document.getElementById('nav-links');
 
-  window.addEventListener('load', function(){
-    if(loader){
-      loader.classList.add('hidden');
-      setTimeout(function(){
-        loader.style.display = 'none';
-      }, 360);
-    }
-  });
+if (menuButton && menuLinks) {
+  const navigation = menuButton.closest('nav');
+  navigation.classList.add('nav-enhanced');
 
-  if(toggle && navLinks){
-    toggle.addEventListener('click', function(){
-      toggle.classList.toggle('active');
-      navLinks.classList.toggle('active');
-    });
+  function setMenu(open) {
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.classList.toggle('active', open);
+    menuLinks.classList.toggle('active', open);
   }
 
-  const counters = document.querySelectorAll('.counter');
-  counters.forEach(function(counter){
-    let current = 0;
-    const target = Number(counter.getAttribute('data-target') || '0');
-    const step = Math.max(1, Math.ceil(target / 50));
-
-    function update(){
-      current = Math.min(target, current + step);
-      counter.textContent = current;
-      if(current < target){
-        requestAnimationFrame(update);
-      }
-    }
-
-    update();
+  menuButton.addEventListener('click', () => {
+    setMenu(menuButton.getAttribute('aria-expanded') === 'false');
   });
-})();
+
+  document.addEventListener('click', event => {
+    if (!navigation.contains(event.target) || event.target.closest('#nav-links a')) setMenu(false);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+
+  matchMedia('(max-width: 768px)').addEventListener('change', () => setMenu(false));
+}
