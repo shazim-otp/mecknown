@@ -24,6 +24,7 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js" defer></script>
+<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}.fade-in{opacity:1!important;transform:none!important}}</style><noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 
 <body>
@@ -63,8 +64,8 @@
       <p>Advanced robotics, AI-powered systems, and smart solutions designed for real-world impact — built with precision and purpose.</p>
 
       <div class="hero-buttons">
-        <a href="shop.html"><button class="primary-btn">Shop Products</button></a>
-        <a href="services.html"><button class="secondary-btn">Our Services →</button></a>
+        <a href="contact.html" class="primary-btn">Start a Project</a>
+        <a href="services.html" class="secondary-btn">Our Services →</a>
       </div>
     </div>
 
@@ -113,20 +114,21 @@
 <section class="section" style="padding-top: 10px; padding-bottom: 20px;">
   <div class="stats-row">
     <div class="stat-block fade-in">
-      <div class="stat-number"><span class="counter" data-target="100">0</span>+</div>
+      <div class="stat-number"><span class="counter" data-target="100">100</span>+</div>
       <div class="stat-label">Projects delivered</div>
     </div>
     <div class="stat-block fade-in">
-      <div class="stat-number"><span class="counter" data-target="5">0</span>+</div>
+      <div class="stat-number"><span class="counter" data-target="5">5</span>+</div>
       <div class="stat-label">Core disciplines</div>
     </div>
     <div class="stat-block fade-in">
-      <div class="stat-number"><span class="counter" data-target="100">0</span>%</div>
+      <div class="stat-number"><span class="counter" data-target="100">100</span>%</div>
       <div class="stat-label">Commitment</div>
     </div>
   </div>
 </section>
 
+<section class="section"><div class="section-intro"><div class="section-intro-text"><span class="section-label">Engineering portfolio</span><h2>Featured projects</h2></div></div><div class="card-container"><article class="card"><h3>AGRI-CORE</h3><p>Wireless agricultural microclimate monitoring with embedded sensors and an edge server.</p></article><article class="card"><h3>IoT 26</h3><p>Local-network monitoring and automation across five connected application domains.</p></article></div></section>
 <!-- GUIDES / PROJECTS -->
 <section class="section">
   <div class="section-intro fade-in">
@@ -190,6 +192,7 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
 /* ===== COUNTERS ===== */
 function runCounters() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll('.counter').forEach(counter => {
     const target = +counter.dataset.target;
     let current = 0;
